@@ -247,33 +247,45 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 	function changeNoteSkin(note:StrumNote)
 	{
 		var skin:String = Note.defaultNoteSkin;
-		var customSkin:String = skin + Note.getNoteSkinPostfix();
-		if(Paths.fileExists('images/$customSkin.png', IMAGE)) skin = customSkin;
+		var customSkinPath:String = skin + Note.getNoteSkinPostfix();
+		if(Paths.fileExists('images/$customSkinPath.png', IMAGE)) skin = customSkinPath;
 		else if(Paths.fileExists('images/noteSkins/' + ClientPrefs.data.noteSkin + '.png', IMAGE))
 			skin = 'noteSkins/' + ClientPrefs.data.noteSkin;
+
+		var isCustomSkin:Bool = ClientPrefs.data.noteSkin != ClientPrefs.defaultData.noteSkin;
+		var idx:Int = Std.int(Math.abs(note.ID) % 4);
+
+		// Force rebuild palette for this column (preview was showing washed colors)
+		if (Note.globalRgbShaders != null)
+		{
+			if (idx < Note.globalRgbShaders.length)
+				Note.globalRgbShaders[idx] = null;
+		}
+		Note.initializeGlobalRGBShader(idx);
 
 		note.texture = skin;
 		note.reloadNote();
 
-		// Re-bind RGB for this column (prevents all notes going red)
 		var rgbList = PlayState.isPixelStage ? ClientPrefs.data.arrowRGBPixel : ClientPrefs.data.arrowRGB;
-		var idx:Int = Std.int(Math.abs(note.ID) % 4);
-		if (rgbList != null && rgbList.length > 0)
+		if (rgbList != null && rgbList.length > 0 && note.rgbShader != null)
 		{
 			var arr = rgbList[idx % rgbList.length];
-			if (arr != null && arr.length >= 3 && note.rgbShader != null)
+			if (arr != null && arr.length >= 3)
 			{
 				note.rgbShader.r = arr[0];
 				note.rgbShader.g = arr[1];
 				note.rgbShader.b = arr[2];
 			}
 		}
-		if (note.rgbShader != null)
-			note.rgbShader.enabled = (ClientPrefs.data.noteSkin != ClientPrefs.defaultData.noteSkin);
 
-		note.playAnim('static');
-		if (note.rgbShader != null && ClientPrefs.data.noteSkin != ClientPrefs.defaultData.noteSkin)
-			note.rgbShader.enabled = true; // Chip/Future need RGB even on static
+		note.playAnim('static', true);
+
+		// Preview: Chip/Future need RGB on static or they look washed out (in-game is fine)
+		if (note.rgbShader != null)
+		{
+			note.useRGBShader = true;
+			note.rgbShader.enabled = isCustomSkin;
+		}
 	}
 
 	function onChangeSplashSkin()
