@@ -6,18 +6,20 @@ import flixel.FlxSprite;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import flixel.math.FlxMath;
-import flixel.tweens.FlxTween;
 
 /**
- * Extract screen with progress bar. Processes one zip per frame so the UI can update.
+ * Extract screen. Progress bar fills based on completed zips / total zips.
+ * Percentage always matches the visible bar. Works for 1 or many zips.
  */
 class ZipExtractState extends MusicBeatState
 {
 	var queue:Array<String> = [];
-	var index:Int = 0;
 	var total:Int = 0;
+	var completed:Int = 0;
 	var framesWaited:Int = 0;
-	var finishing:Bool = false;
+	var extracting:Bool = false;
+	var allDone:Bool = false;
+	var holdFrames:Int = 0;
 
 	var titleTxt:FlxText;
 	var statusTxt:FlxText;
@@ -28,8 +30,11 @@ class ZipExtractState extends MusicBeatState
 	var barBg:FlxSprite;
 	var barFill:FlxSprite;
 	var barWidth:Float = 0;
-	var displayProgress:Float = 0;
+
+	/** 0..1 — what the bar should reach (completed / total) */
 	var targetProgress:Float = 0;
+	/** 0..1 — smoothed value drawn on bar + percent text */
+	var displayProgress:Float = 0;
 
 	override function create()
 	{
@@ -108,7 +113,9 @@ class ZipExtractState extends MusicBeatState
 		tip.scrollFactor.set();
 		add(tip);
 
+		completed = 0;
 		targetProgress = 0;
+		displayProgress = 0;
 		applyBarVisual(0);
 	}
 
@@ -116,47 +123,66 @@ class ZipExtractState extends MusicBeatState
 	{
 		p = FlxMath.bound(p, 0, 1);
 		var w = Std.int(Math.max(1, Math.floor(barWidth * p)));
+		if (p <= 0.001)
+			w = 1;
 		barFill.makeGraphic(w, Std.int(barBg.height), 0xFF5B8CFF);
 		barFill.x = barBg.x;
 		barFill.y = barBg.y;
-		percentTxt.text = Std.int(Math.floor(p * 100)) + '%';
+		// Percent always follows the visible bar
+		percentTxt.text = Std.int(Math.floor(p * 100 + 0.001)) + '%';
 	}
 
 	override function update(elapsed:Float)
 	{
 		super.update(elapsed);
 
-		displayProgress = FlxMath.lerp(displayProgress, targetProgress, FlxMath.bound(elapsed * 12, 0, 1));
+		// Smooth bar fill toward target (any zip count)
+		var speed:Float = (total <= 1) ? 3.5 : 5.0;
+		displayProgress = FlxMath.lerp(displayProgress, targetProgress, FlxMath.bound(elapsed * speed, 0, 1));
+		if (Math.abs(displayProgress - targetProgress) < 0.003)
+			displayProgress = targetProgress;
 		applyBarVisual(displayProgress);
 
-		if (finishing)
-			return;
-
-		// Let the UI paint for a couple of frames before heavy work
 		framesWaited++;
 		if (framesWaited < 2)
 			return;
 
-		if (index >= total)
+		// Finished extracting: wait until bar visually hits 100%, then leave
+		if (allDone)
 		{
-			finishing = true;
-			statusTxt.text = 'Done!';
-			fileTxt.text = '';
 			targetProgress = 1;
-			countTxt.text = total + ' / ' + total;
-			FlxTween.num(0, 1, 0.4, {
-				onComplete: function(_) {
+			if (displayProgress >= 0.995)
+			{
+				holdFrames++;
+				statusTxt.text = 'Done!';
+				fileTxt.text = '';
+				if (holdFrames > 20)
 					MusicBeatState.switchState(new MainMenuState());
-				}
-			});
+			}
 			return;
 		}
 
-		var file = queue[index];
+		if (completed >= total)
+		{
+			allDone = true;
+			targetProgress = 1;
+			countTxt.text = total + ' / ' + total;
+			return;
+		}
+
+		// One zip per few frames so the bar can animate between steps
+		if (extracting)
+			return;
+
+		// Wait until bar nearly caught up to last step before next zip (looks gradual)
+		if (completed > 0 && displayProgress < targetProgress - 0.02)
+			return;
+
+		extracting = true;
+		var file = queue[completed];
 		statusTxt.text = 'Extracting mods, please wait...';
 		fileTxt.text = file;
-		countTxt.text = index + ' / ' + total;
-		targetProgress = (total <= 0) ? 1 : (index / total);
+		countTxt.text = completed + ' / ' + total;
 
 		try
 		{
@@ -167,10 +193,16 @@ class ZipExtractState extends MusicBeatState
 			trace('[ZipExtractState] ' + e);
 		}
 
-		index++;
-		countTxt.text = index + ' / ' + total;
-		targetProgress = (total <= 0) ? 1 : (index / total);
-		if (index < total)
-			fileTxt.text = queue[index];
+		completed++;
+		countTxt.text = completed + ' / ' + total;
+		// Target = how many finished / total (1 zip => 100%, 2 => 50% then 100%, etc.)
+		targetProgress = (total <= 0) ? 1 : (completed / total);
+
+		if (completed < total)
+			fileTxt.text = queue[completed];
+		else
+			fileTxt.text = '';
+
+		extracting = false;
 	}
 }
