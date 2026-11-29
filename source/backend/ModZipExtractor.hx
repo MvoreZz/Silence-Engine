@@ -68,32 +68,43 @@ class ModZipExtractor
 		return out;
 	}
 
+	/** Extract a single zip by file name (inside mods/). */
+	public static function extractOne(file:String):Bool
+	{
+		#if (sys && MODS_ALLOWED)
+		try
+		{
+			if (file == null || file.length < 1) return false;
+			var modsDir:String = getModsDir();
+			if (modsDir == null) return false;
+
+			var zipPath = Path.join([modsDir, file]);
+			var baseName = StringTools.endsWith(file.toLowerCase(), '.zip')
+				? file.substr(0, file.length - 4)
+				: file;
+			var outDir = Path.join([modsDir, baseName]);
+
+			extractZip(zipPath, outDir);
+			trace('[ModZipExtractor] Extracted: ' + file + ' -> ' + baseName);
+			return true;
+		}
+		catch (e:Dynamic)
+		{
+			trace('[ModZipExtractor] Failed ' + file + ': ' + e);
+			return false;
+		}
+		#else
+		return false;
+		#end
+	}
+
 	public static function run():Void
 	{
 		#if (sys && MODS_ALLOWED)
 		try
 		{
-			var modsDir:String = getModsDir();
-			if (modsDir == null) return;
-			if (!FileSystem.exists(modsDir) || !FileSystem.isDirectory(modsDir))
-				return;
-
 			for (file in listPendingZips())
-			{
-				var zipPath = Path.join([modsDir, file]);
-				var baseName = file.substr(0, file.length - 4);
-				var outDir = Path.join([modsDir, baseName]);
-
-				try
-				{
-					extractZip(zipPath, outDir);
-					trace('[ModZipExtractor] Extracted: ' + file + ' -> ' + baseName);
-				}
-				catch (e:Dynamic)
-				{
-					trace('[ModZipExtractor] Failed ' + file + ': ' + e);
-				}
-			}
+				extractOne(file);
 		}
 		catch (e:Dynamic)
 		{
