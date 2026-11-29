@@ -15,18 +15,31 @@ import haxe.io.BytesInput;
  */
 class ModZipExtractor
 {
-	public static function run():Void
+	/** True if at least one .zip in mods/ still needs extracting. */
+	public static function hasPending():Bool
 	{
 		#if (sys && MODS_ALLOWED)
 		try
 		{
-			var modsDir:String = null;
-			try { modsDir = Paths.mods(); } catch (e:Dynamic) {}
-			if (modsDir == null || modsDir.length < 1)
-				modsDir = 'mods/';
+			var list = listPendingZips();
+			return list != null && list.length > 0;
+		}
+		catch (e:Dynamic) {}
+		#end
+		return false;
+	}
 
+	/** Pending zip file names (not full paths). */
+	public static function listPendingZips():Array<String>
+	{
+		var out:Array<String> = [];
+		#if (sys && MODS_ALLOWED)
+		try
+		{
+			var modsDir:String = getModsDir();
+			if (modsDir == null) return out;
 			if (!FileSystem.exists(modsDir) || !FileSystem.isDirectory(modsDir))
-				return;
+				return out;
 
 			for (file in FileSystem.readDirectory(modsDir))
 			{
@@ -35,13 +48,11 @@ class ModZipExtractor
 				if (!StringTools.endsWith(lower, '.zip'))
 					continue;
 
-				var zipPath = Path.join([modsDir, file]);
 				var baseName = file.substr(0, file.length - 4);
 				var outDir = Path.join([modsDir, baseName]);
 
 				if (FileSystem.exists(outDir) && FileSystem.isDirectory(outDir))
 				{
-					// already extracted (has any content)
 					try
 					{
 						if (FileSystem.readDirectory(outDir).length > 0)
@@ -49,6 +60,29 @@ class ModZipExtractor
 					}
 					catch (e:Dynamic) {}
 				}
+				out.push(file);
+			}
+		}
+		catch (e:Dynamic) {}
+		#end
+		return out;
+	}
+
+	public static function run():Void
+	{
+		#if (sys && MODS_ALLOWED)
+		try
+		{
+			var modsDir:String = getModsDir();
+			if (modsDir == null) return;
+			if (!FileSystem.exists(modsDir) || !FileSystem.isDirectory(modsDir))
+				return;
+
+			for (file in listPendingZips())
+			{
+				var zipPath = Path.join([modsDir, file]);
+				var baseName = file.substr(0, file.length - 4);
+				var outDir = Path.join([modsDir, baseName]);
 
 				try
 				{
@@ -69,12 +103,20 @@ class ModZipExtractor
 	}
 
 	#if sys
+	static function getModsDir():String
+	{
+		var modsDir:String = null;
+		try { modsDir = Paths.mods(); } catch (e:Dynamic) {}
+		if (modsDir == null || modsDir.length < 1)
+			modsDir = 'mods/';
+		return modsDir;
+	}
+
 	static function extractZip(zipPath:String, outDir:String):Void
 	{
 		var bytes = File.getBytes(zipPath);
 		var entries = Reader.readZip(new BytesInput(bytes));
 
-		// Detect single root folder: all paths start with "RootName/"
 		var rootPrefix:String = null;
 		var rootName:String = null;
 		for (entry in entries)
@@ -88,15 +130,13 @@ class ModZipExtractor
 			var slash = name.indexOf('/');
 			var top:String = (slash >= 0) ? name.substr(0, slash) : name;
 			if (top.length < 1) continue;
-
-			// skip macOS junk
 			if (top == '__MACOSX') continue;
 
 			if (rootName == null)
 				rootName = top;
 			else if (rootName != top)
 			{
-				rootName = null; // multiple roots
+				rootName = null;
 				break;
 			}
 		}
@@ -116,11 +156,10 @@ class ModZipExtractor
 			if (name.indexOf('..') >= 0) continue;
 			if (StringTools.startsWith(name, '__MACOSX')) continue;
 
-			// Strip single root folder so we don't get outDir/Root/files
 			if (rootPrefix != null)
 			{
 				if (name == rootName || name == rootPrefix)
-					continue; // skip the root dir entry itself
+					continue;
 				if (StringTools.startsWith(name, rootPrefix))
 					name = name.substr(rootPrefix.length);
 				else
