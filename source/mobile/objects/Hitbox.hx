@@ -68,7 +68,7 @@ class Hitbox extends MobileInputManager implements IMobileControls
 
 		if (ClientPrefs.data.vsliceMobileControls)
 		{
-			// V-Slice: same X as player strums; hitbox extends UP to health bar top (arrows unchanged)
+			// V-Slice: same X as player strums (keep in sync with PlayState.applyVsliceStrumLayout); hitbox extends UP to health bar top
 			final zoneW:Int = Std.int(FlxG.width * 0.155);
 			final gap:Int = Std.int(FlxG.width * 0.018);
 			final total:Int = zoneW * 4 + gap * 3;
@@ -88,8 +88,9 @@ class Hitbox extends MobileInputManager implements IMobileControls
 			final zoneH:Int = FlxG.height - zoneY;
 
 			add(buttonLeft = createHint(startX + pairPull, zoneY, zoneW, zoneH, 0xFFC24B99));
-			add(buttonDown = createHint(startX + (zoneW + gap) * 1 - Std.int(pairPull * 0.3), zoneY, zoneW, zoneH, 0xFF00FFFF));
-			add(buttonUp = createHint(startX + (zoneW + gap) * 2 + Std.int(pairPull * 0.3), zoneY, zoneW, zoneH, 0xFF12FA05));
+			// Same extra shifts the strums get in PlayState.applyVsliceStrumLayout (down a bit left, up a bit right)
+			add(buttonDown = createHint(startX + (zoneW + gap) * 1 - Std.int(pairPull * 0.3) + Std.int(PlayState.VSLICE_DOWN_SHIFT_X), zoneY, zoneW, zoneH, 0xFF00FFFF));
+			add(buttonUp = createHint(startX + (zoneW + gap) * 2 + Std.int(pairPull * 0.3) + Std.int(PlayState.VSLICE_UP_SHIFT_X), zoneY, zoneW, zoneH, 0xFF12FA05));
 			add(buttonRight = createHint(startX + (zoneW + gap) * 3 - pairPull, zoneY, zoneW, zoneH, 0xFFF9393F));
 		}
 		else switch (extraMode)
