@@ -1,4 +1,4 @@
-name: Only Mobile 
+name: Only Main 
 
 on:
   workflow_dispatch:
