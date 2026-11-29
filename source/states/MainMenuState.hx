@@ -43,7 +43,12 @@ class MainMenuState extends MusicBeatState
 	override function create()
 	{
 		#if (sys && MODS_ALLOWED)
-		try { backend.ModZipExtractor.run(); } catch (e:Dynamic) {}
+		// Show extract screen instead of freezing on a grey frame
+		if (backend.ModZipExtractor.hasPending())
+		{
+			MusicBeatState.switchState(new ZipExtractState());
+			return;
+		}
 		#end
 
 		if (ClientPrefs.data.legacyMainMenu)
@@ -158,7 +163,7 @@ class MainMenuState extends MusicBeatState
 		#end
 
 		#if CHECK_FOR_UPDATES
-		// Compare against engine version (not stock Psych string mismatch)
+		// Compare against YOUR engine version (not stock Psych string mismatch)
 		if (showOutdatedWarning && ClientPrefs.data.checkForUpdates)
 		{
 			var remote:String = substates.OutdatedSubState.updateVersion;
