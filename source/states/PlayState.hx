@@ -1942,10 +1942,20 @@ class PlayState extends MusicBeatState
 		}
 	}
 
+	// The layout is requested from more than one place (before onCreatePost AND in startCountdown).
+	// It multiplies the strum scale, so running it twice made the opponent strums 0.5 * 0.5 = tiny.
+	var vsliceLayoutApplied:Bool = false;
+
+	/** V-Slice layout tuning (game pixels). */
+	static inline var VSLICE_OPP_SCALE:Float = 0.6;   // opponent strums (small row at the top-left)
+	static inline var VSLICE_UP_SHIFT_X:Float = 16;   // UP strum: a bit to the right
+	static inline var VSLICE_DOWN_SHIFT_X:Float = -16; // DOWN strum: a bit to the left
+
 	function applyVsliceStrumLayout():Void
 	{
-		if (!ClientPrefs.data.vsliceMobileControls)
+		if (!ClientPrefs.data.vsliceMobileControls || vsliceLayoutApplied)
 			return;
+		vsliceLayoutApplied = true;
 
 		// Player strums at bottom (scale 1.05)
 		final slotW:Float = FlxG.width * 0.155;
@@ -1969,6 +1979,8 @@ class PlayState extends MusicBeatState
 			if (i == 1) px -= pairPull * 0.3;
 			if (i == 2) px += pairPull * 0.3;
 			if (i == 3) px -= pairPull; // right toward up
+			if (i == 1) px += VSLICE_DOWN_SHIFT_X; // down: a bit to the left
+			if (i == 2) px += VSLICE_UP_SHIFT_X;   // up: a bit to the right
 			s.x = px;
 			s.y = playerY + (slotW - s.height) * 0.5;
 			s.downScroll = true;
@@ -1980,8 +1992,8 @@ class PlayState extends MusicBeatState
 		{
 			var s:StrumNote = oppStrums.members[i];
 			if (s == null) continue;
-			s.scale.x *= 0.5;
-			s.scale.y *= 0.5;
+			s.scale.x *= VSLICE_OPP_SCALE;
+			s.scale.y *= VSLICE_OPP_SCALE;
 			s.updateHitbox();
 			s.x = 20 + i * (s.width + 6);
 			s.y = oppY;
