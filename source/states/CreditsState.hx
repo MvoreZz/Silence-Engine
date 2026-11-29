@@ -40,6 +40,8 @@ class CreditsState extends MusicBeatState
 		var defaultList:Array<Array<String>> = [ //Name - Icon name - Description - Link - BG Color
 			['Silence Engine Team'],
 			['MvoreZz',			'mvorezz',             'Main Programmer of Silence Engine',                       'https://www.youtube.com/@MvoreZz',		'436EEE'],
+			['S.E Beta Testers'],
+			['Taro',			'taro',             'Silence Engine Beta Tester',                       'https://www.tiktok.com/@therealbf2?_r=1&_t=ZS-9Bo6fAID9Cz',		'FF98A3'],
 			['Mobile Porting Team'],
 			['HomuHomu833',			'homura',             'Head Porter of Psych Engine and Author of linc_luajit-rewriten',                       'https://youtube.com/@HomuHomu833',		'FFE7C0'],
 			['Karim Akra',			'karim',			'Second Porter of Psych Engine',						'https://youtube.com/@Karim0690',		'FFB4F0'],
