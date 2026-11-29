@@ -1946,10 +1946,10 @@ class PlayState extends MusicBeatState
 	// It multiplies the strum scale, so running it twice made the opponent strums 0.5 * 0.5 = tiny.
 	var vsliceLayoutApplied:Bool = false;
 
-	/** V-Slice layout tuning (game pixels). */
-	static inline var VSLICE_OPP_SCALE:Float = 0.6;   // opponent strums (small row at the top-left)
-	static inline var VSLICE_UP_SHIFT_X:Float = 16;   // UP strum: a bit to the right
-	static inline var VSLICE_DOWN_SHIFT_X:Float = -16; // DOWN strum: a bit to the left
+	/** V-Slice layout tuning (game pixels). Hitbox.hx reads the two shifts too, so zones stay under the strums. */
+	public static inline var VSLICE_OPP_SCALE:Float = 0.5;    // opponent strums (small row at the top-left)
+	public static inline var VSLICE_UP_SHIFT_X:Float = 16;    // UP strum: a bit to the right
+	public static inline var VSLICE_DOWN_SHIFT_X:Float = -16; // DOWN strum: a bit to the left
 
 	function applyVsliceStrumLayout():Void
 	{
