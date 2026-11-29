@@ -86,18 +86,6 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 			'hideHud',
 			BOOL);
 		addOption(option);
-
-		var option:Option = new Option('Hide Errors (Debug Off)',
-			'If checked, hides on-screen script/debug error text.\nUse this to hide Lua/HScript error spam while playing.',
-			'hideErrors',
-			BOOL);
-		addOption(option);
-
-		var option:Option = new Option('Smooth Health Bar',
-			'If checked, health bar moves smoothly (P-Slice style)\ninstead of jumping instantly.',
-			'smoothHealthBar',
-			BOOL);
-		addOption(option);
 		
 		var option:Option = new Option('Time Bar:',
 			"What should the Time Bar display?",
@@ -237,8 +225,6 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 
 	function onChangeNoteSkin()
 	{
-		// Rebuild RGB palettes so Chip/Future (and any skin) get correct per-column colors
-		Note.globalRgbShaders = [];
 		notes.forEachAlive(function(note:StrumNote) {
 			changeNoteSkin(note);
 			note.centerOffsets();
@@ -249,33 +235,22 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 	function changeNoteSkin(note:StrumNote)
 	{
 		var skin:String = Note.defaultNoteSkin;
-		var customSkinPath:String = skin + Note.getNoteSkinPostfix();
-		if(Paths.fileExists('images/$customSkinPath.png', IMAGE)) skin = customSkinPath;
-		else if(Paths.fileExists('images/noteSkins/' + ClientPrefs.data.noteSkin + '.png', IMAGE))
-			skin = 'noteSkins/' + ClientPrefs.data.noteSkin;
+		var customSkin:String = skin + Note.getNoteSkinPostfix();
+		if(Paths.fileExists('images/$customSkin.png', IMAGE)) skin = customSkin;
 
-		var isCustomSkin:Bool = ClientPrefs.data.noteSkin != ClientPrefs.defaultData.noteSkin;
-		var idx:Int = Std.int(Math.abs(note.ID) % 4);
-
-		// Fresh palette per column so preview matches in-game colors
-		if (Note.globalRgbShaders == null)
-			Note.globalRgbShaders = [];
-		while (Note.globalRgbShaders.length <= idx)
-			Note.globalRgbShaders.push(null);
-		Note.globalRgbShaders[idx] = null;
-		var palette:RGBPalette = Note.initializeGlobalRGBShader(idx);
+		var isCustom:Bool = ClientPrefs.data.noteSkin != ClientPrefs.defaultData.noteSkin;
+		var idx:Int = note.ID;
+		if (idx < 0) idx = 0;
+		idx = idx % 4;
 
 		note.texture = skin;
 		note.reloadNote();
 
-		// Rebind shader (old reference could point at stale palette = washed colors)
-		note.rgbShader = new RGBShaderReference(note, palette);
-		note.useRGBShader = true;
-
-		var rgbList = PlayState.isPixelStage ? ClientPrefs.data.arrowRGBPixel : ClientPrefs.data.arrowRGB;
-		if (rgbList != null && rgbList.length > 0 && note.rgbShader != null)
+		// Apply arrow RGB for this column (same as in-game)
+		var rgbList = ClientPrefs.data.arrowRGB;
+		if (rgbList != null && idx < rgbList.length && note.rgbShader != null)
 		{
-			var arr = rgbList[idx % rgbList.length];
+			var arr = rgbList[idx];
 			if (arr != null && arr.length >= 3)
 			{
 				note.rgbShader.r = arr[0];
@@ -284,10 +259,14 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 			}
 		}
 
-		if (isCustomSkin)
+		note.useRGBShader = true;
+
+		if (isCustom)
 		{
-			// Chip/Future static frames look washed; confirm frames match in-game colors
+			// Chip / Future: static frames are washed without RGB; confirm shows real colors
 			note.playAnim('confirm', true);
+			if (note.animation.curAnim != null)
+				note.animation.curAnim.finish(); // freeze on last colored frame
 			if (note.rgbShader != null)
 				note.rgbShader.enabled = true;
 		}
