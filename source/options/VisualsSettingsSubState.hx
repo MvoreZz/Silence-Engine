@@ -4,8 +4,6 @@ import objects.Note;
 import objects.StrumNote;
 import objects.NoteSplash;
 import objects.Alphabet;
-import shaders.RGBPalette;
-import shaders.RGBPalette.RGBShaderReference;
 
 class VisualsSettingsSubState extends BaseOptionsMenu
 {
@@ -84,6 +82,18 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 		var option:Option = new Option('Hide HUD',
 			'If checked, hides most HUD elements.',
 			'hideHud',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Hide Errors (Debug Off)',
+			'If checked, hides on-screen script/debug error text.\nUse this to hide Lua/HScript error spam while playing.',
+			'hideErrors',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Smooth Health Bar',
+			'If checked, health bar moves smoothly \ninstead of jumping instantly.',
+			'smoothHealthBar',
 			BOOL);
 		addOption(option);
 		
@@ -237,45 +247,13 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 		var skin:String = Note.defaultNoteSkin;
 		var customSkin:String = skin + Note.getNoteSkinPostfix();
 		if(Paths.fileExists('images/$customSkin.png', IMAGE)) skin = customSkin;
+		// extra lookup kept from this engine: skins stored directly as noteSkins/<Name>.png
+		else if(Paths.fileExists('images/noteSkins/' + ClientPrefs.data.noteSkin + '.png', IMAGE))
+			skin = 'noteSkins/' + ClientPrefs.data.noteSkin;
 
-		var isCustom:Bool = ClientPrefs.data.noteSkin != ClientPrefs.defaultData.noteSkin;
-		var idx:Int = note.ID;
-		if (idx < 0) idx = 0;
-		idx = idx % 4;
-
-		note.texture = skin;
+		note.texture = skin; //Load texture and anims
 		note.reloadNote();
-
-		// Apply arrow RGB for this column (same as in-game)
-		var rgbList = ClientPrefs.data.arrowRGB;
-		if (rgbList != null && idx < rgbList.length && note.rgbShader != null)
-		{
-			var arr = rgbList[idx];
-			if (arr != null && arr.length >= 3)
-			{
-				note.rgbShader.r = arr[0];
-				note.rgbShader.g = arr[1];
-				note.rgbShader.b = arr[2];
-			}
-		}
-
-		note.useRGBShader = true;
-
-		if (isCustom)
-		{
-			// Chip / Future: static frames are washed without RGB; confirm shows real colors
-			note.playAnim('confirm', true);
-			if (note.animation.curAnim != null)
-				note.animation.curAnim.finish(); // freeze on last colored frame
-			if (note.rgbShader != null)
-				note.rgbShader.enabled = true;
-		}
-		else
-		{
-			note.playAnim('static', true);
-			if (note.rgbShader != null)
-				note.rgbShader.enabled = false;
-		}
+		note.playAnim('static');
 	}
 
 	function onChangeSplashSkin()
