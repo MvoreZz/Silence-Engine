@@ -4,6 +4,8 @@ import objects.Note;
 import objects.StrumNote;
 import objects.NoteSplash;
 import objects.Alphabet;
+import shaders.RGBPalette;
+import shaders.RGBPalette.RGBShaderReference;
 
 class VisualsSettingsSubState extends BaseOptionsMenu
 {
@@ -255,16 +257,20 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 		var isCustomSkin:Bool = ClientPrefs.data.noteSkin != ClientPrefs.defaultData.noteSkin;
 		var idx:Int = Std.int(Math.abs(note.ID) % 4);
 
-		// Force rebuild palette for this column (preview was showing washed colors)
-		if (Note.globalRgbShaders != null)
-		{
-			if (idx < Note.globalRgbShaders.length)
-				Note.globalRgbShaders[idx] = null;
-		}
-		Note.initializeGlobalRGBShader(idx);
+		// Fresh palette per column so preview matches in-game colors
+		if (Note.globalRgbShaders == null)
+			Note.globalRgbShaders = [];
+		while (Note.globalRgbShaders.length <= idx)
+			Note.globalRgbShaders.push(null);
+		Note.globalRgbShaders[idx] = null;
+		var palette:RGBPalette = Note.initializeGlobalRGBShader(idx);
 
 		note.texture = skin;
 		note.reloadNote();
+
+		// Rebind shader (old reference could point at stale palette = washed colors)
+		note.rgbShader = new RGBShaderReference(note, palette);
+		note.useRGBShader = true;
 
 		var rgbList = PlayState.isPixelStage ? ClientPrefs.data.arrowRGBPixel : ClientPrefs.data.arrowRGB;
 		if (rgbList != null && rgbList.length > 0 && note.rgbShader != null)
@@ -278,13 +284,18 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 			}
 		}
 
-		note.playAnim('static', true);
-
-		// Preview: Chip/Future need RGB on static or they look washed out (in-game is fine)
-		if (note.rgbShader != null)
+		if (isCustomSkin)
 		{
-			note.useRGBShader = true;
-			note.rgbShader.enabled = isCustomSkin;
+			// Chip/Future static frames look washed; confirm frames match in-game colors
+			note.playAnim('confirm', true);
+			if (note.rgbShader != null)
+				note.rgbShader.enabled = true;
+		}
+		else
+		{
+			note.playAnim('static', true);
+			if (note.rgbShader != null)
+				note.rgbShader.enabled = false;
 		}
 	}
 
