@@ -30,6 +30,11 @@ import states.editors.CharacterEditorState;
 import substates.PauseSubState;
 import substates.GameOverSubstate;
 
+import mikolka.vslice.results.ResultState;
+import mikolka.vslice.results.Tallies.SaveScoreData;
+import mikolka.funkin.Scoring;
+import mikolka.funkin.Scoring.ScoringRank;
+
 #if !flash
 import openfl.filters.ShaderFilter;
 #end
@@ -3081,6 +3086,14 @@ public function triggerEvent(eventName:String, value1:String, value2:String, str
 				return false;
 			}
 
+			// P-Slice results screen (toggle in Visuals)
+			if (ClientPrefs.data.pSliceResults)
+			{
+				openPSliceResults();
+				transitioning = true;
+				return true;
+			}
+
 			if (isStoryMode)
 			{
 				campaignScore += songScore;
@@ -4574,6 +4587,56 @@ public function triggerEvent(eventName:String, value1:String, value2:String, str
 		}
 
 		gameFroze = false;
+	}
+
+
+	/** Build SaveScoreData from Psych 1.0.4 stats and open P-Slice ResultState. */
+	function openPSliceResults():Void
+	{
+		var sicks:Int = (ratingsData != null && ratingsData.length > 0) ? ratingsData[0].hits : 0;
+		var goods:Int = (ratingsData != null && ratingsData.length > 1) ? ratingsData[1].hits : 0;
+		var bads:Int = (ratingsData != null && ratingsData.length > 2) ? ratingsData[2].hits : 0;
+		var shits:Int = (ratingsData != null && ratingsData.length > 3) ? ratingsData[3].hits : 0;
+
+		var scoreData:SaveScoreData = {
+			score: songScore,
+			accPoints: totalNotesHit,
+			sick: sicks,
+			good: goods,
+			bad: bads,
+			shit: shits,
+			missed: songMisses,
+			combo: combo,
+			maxCombo: combo,
+			totalNotesHit: totalPlayed,
+			totalNotes: totalPlayed
+		};
+
+		var title:String = Song.loadedSongName;
+		try {
+			if (isStoryMode)
+				title = WeekData.getCurrentWeek().weekName;
+		} catch (e:Dynamic) {}
+
+		var charId:String = 'bf';
+		try {
+			if (SONG != null && SONG.player1 != null) charId = SONG.player1;
+		} catch (e:Dynamic) {}
+
+		var res = new ResultState({
+			storyMode: isStoryMode,
+			songId: Song.loadedSongName,
+			difficultyId: Difficulty.getString(),
+			title: title,
+			scoreData: scoreData,
+			prevScoreRank: ScoringRank.SHIT,
+			isNewHighscore: false,
+			characterId: charId
+		});
+
+		persistentUpdate = false;
+		persistentDraw = true;
+		openSubState(res);
 	}
 
 	public function runSongSyncThread()
