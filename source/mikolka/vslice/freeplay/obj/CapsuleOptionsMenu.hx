@@ -1,5 +1,6 @@
 package mikolka.vslice.freeplay.obj;
 
+import mikolka.funkin.FunkinSprite;
 import shaders.PureColor;
 using mikolka.funkin.utils.StringTools;
 
