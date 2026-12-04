@@ -1,5 +1,6 @@
 package mikolka.vslice.results;
 
+import mikolka.funkin.FunkinSprite;
 import shaders.PureColor;
 import flixel.FlxSprite;
 import flixel.group.FlxGroup.FlxTypedGroup;

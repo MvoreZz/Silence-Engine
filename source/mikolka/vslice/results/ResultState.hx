@@ -1,5 +1,7 @@
 package mikolka.vslice.results;
 
+import mikolka.funkin.players.PlayerRegistry;
+import mikolka.funkin.players.PlayableCharacter;
 import mikolka.funkin.custom.mobile.MobileScaleMode;
 import haxe.Exception;
 import mikolka.compatibility.ModsHelper;
