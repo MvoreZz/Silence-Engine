@@ -4,6 +4,8 @@ import objects.Note;
 import objects.StrumNote;
 import objects.NoteSplash;
 import objects.Alphabet;
+import shaders.RGBPalette;
+import shaders.RGBPalette.RGBShaderReference;
 
 class VisualsSettingsSubState extends BaseOptionsMenu
 {
@@ -84,18 +86,6 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 			'hideHud',
 			BOOL);
 		addOption(option);
-
-		var option:Option = new Option('Hide Errors (Debug Off)',
-			'If checked, hides on-screen script/debug error text.\nUse this to hide Lua/HScript error spam while playing.',
-			'hideErrors',
-			BOOL);
-		addOption(option);
-
-		var option:Option = new Option('Smooth Health Bar',
-			'If checked, health bar moves smoothly \ninstead of jumping instantly.',
-			'smoothHealthBar',
-			BOOL);
-		addOption(option);
 		
 		var option:Option = new Option('Time Bar:',
 			"What should the Time Bar display?",
@@ -131,6 +121,18 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 		option.maxValue = 1;
 		option.changeValue = 0.1;
 		option.decimals = 1;
+		addOption(option);
+
+		var option:Option = new Option('Smooth Health Bar',
+			'If checked, the health bar moves smoothly instead of jumping.',
+			'smoothHealthBar',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('Hide Errors',
+			'If checked, hides on-screen script and debug error text.',
+			'hideErrors',
+			BOOL);
 		addOption(option);
 		
 		var option:Option = new Option('FPS Counter',
@@ -182,6 +184,18 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 		var option:Option = new Option('Legacy Main Menu',
 			"If checked, uses the Psych Engine 0.7.3 style main menu\n(all options in one vertical list).",
 			'legacyMainMenu',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('P-Slice Freeplay',
+			"If checked, uses the P-Slice style freeplay menu.",
+			'pSliceFreeplay',
+			BOOL);
+		addOption(option);
+
+		var option:Option = new Option('P-Slice Results',
+			"If checked, shows the P-Slice results screen after a song.",
+			'pSliceResults',
 			BOOL);
 		addOption(option);
 
@@ -247,13 +261,45 @@ class VisualsSettingsSubState extends BaseOptionsMenu
 		var skin:String = Note.defaultNoteSkin;
 		var customSkin:String = skin + Note.getNoteSkinPostfix();
 		if(Paths.fileExists('images/$customSkin.png', IMAGE)) skin = customSkin;
-		// extra lookup kept from this engine: skins stored directly as noteSkins/<Name>.png
-		else if(Paths.fileExists('images/noteSkins/' + ClientPrefs.data.noteSkin + '.png', IMAGE))
-			skin = 'noteSkins/' + ClientPrefs.data.noteSkin;
 
-		note.texture = skin; //Load texture and anims
+		var isCustom:Bool = ClientPrefs.data.noteSkin != ClientPrefs.defaultData.noteSkin;
+		var idx:Int = note.ID;
+		if (idx < 0) idx = 0;
+		idx = idx % 4;
+
+		note.texture = skin;
 		note.reloadNote();
-		note.playAnim('static');
+
+		// Apply arrow RGB for this column (same as in-game)
+		var rgbList = ClientPrefs.data.arrowRGB;
+		if (rgbList != null && idx < rgbList.length && note.rgbShader != null)
+		{
+			var arr = rgbList[idx];
+			if (arr != null && arr.length >= 3)
+			{
+				note.rgbShader.r = arr[0];
+				note.rgbShader.g = arr[1];
+				note.rgbShader.b = arr[2];
+			}
+		}
+
+		note.useRGBShader = true;
+
+		if (isCustom)
+		{
+			// Chip / Future: static frames are washed without RGB; confirm shows real colors
+			note.playAnim('confirm', true);
+			if (note.animation.curAnim != null)
+				note.animation.curAnim.finish(); // freeze on last colored frame
+			if (note.rgbShader != null)
+				note.rgbShader.enabled = true;
+		}
+		else
+		{
+			note.playAnim('static', true);
+			if (note.rgbShader != null)
+				note.rgbShader.enabled = false;
+		}
 	}
 
 	function onChangeSplashSkin()
