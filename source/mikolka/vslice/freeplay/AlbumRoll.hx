@@ -1,5 +1,7 @@
 package mikolka.vslice.freeplay;
 
+import mikolka.funkin.FunkinSprite;
+import mikolka.funkin.FlxAtlasSprite;
 import mikolka.funkin.custom.mobile.MobileScaleMode;
 import mikolka.funkin.freeplay.album.AlbumRegistry;
 import mikolka.funkin.freeplay.album.Album;

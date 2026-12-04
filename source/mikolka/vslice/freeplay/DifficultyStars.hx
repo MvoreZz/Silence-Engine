@@ -1,5 +1,6 @@
 package mikolka.vslice.freeplay;
 
+import mikolka.funkin.FlxAtlasSprite;
 import mikolka.compatibility.VsliceOptions;
 import shaders.HSVShader;
 import mikolka.vslice.freeplay.obj.FreeplayFlames;

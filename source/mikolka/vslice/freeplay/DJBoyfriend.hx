@@ -1,5 +1,7 @@
 package mikolka.vslice.freeplay;
 
+import mikolka.funkin.players.PlayerRegistry;
+import mikolka.funkin.FlxAtlasSprite;
 import mikolka.funkin.players.PlayerData.PlayerFreeplayDJData;
 import mikolka.compatibility.funkin.FunkinPath as Paths;
 

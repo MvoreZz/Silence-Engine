@@ -1,8 +1,9 @@
 package mikolka.vslice.freeplay;
 
+import mikolka.funkin.Constants;
+import mikolka.funkin.FlxAtlasSprite;
 import mikolka.compatibility.funkin.FunkinControls as Controls;
 import mikolka.compatibility.funkin.FunkinPath as Paths;
-import mikolka.funkin.FlxAtlasSprite;
 
 import flixel.FlxSprite;
 import flixel.group.FlxSpriteGroup.FlxTypedSpriteGroup;
