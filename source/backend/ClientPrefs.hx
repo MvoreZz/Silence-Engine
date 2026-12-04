@@ -69,6 +69,8 @@ import states.TitleState;
 	public var checkForUpdates:Bool = true;
 	public var comboStacking:Bool = true;
 	public var legacyMainMenu:Bool = false;
+	public var pSliceFreeplay:Bool = false; // P-Slice freeplay menu
+	public var pSliceResults:Bool = false; // P-Slice results screen
 	public var gameplaySettings:Map<String, Dynamic> = [
 		'scrollspeed' => 1.0,
 		'scrolltype' => 'multiplicative', 
