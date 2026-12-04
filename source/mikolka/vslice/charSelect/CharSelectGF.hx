@@ -1,5 +1,6 @@
 package mikolka.vslice.charSelect;
 
+import mikolka.funkin.players.PlayerRegistry;
 import haxe.Exception;
 import mikolka.funkin.FlxAtlasSprite;
 import mikolka.funkin.FramesJSFLParser;
