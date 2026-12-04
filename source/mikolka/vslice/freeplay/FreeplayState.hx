@@ -3,6 +3,7 @@ package mikolka.vslice.freeplay;
 import mikolka.vslice.freeplay.capsule.SongMenuItem;
 import mikolka.vslice.freeplay.capsule.SongCapsuleGroup;
 import mikolka.funkin.custom.mobile.MobileScaleMode;
+import mikolka.funkin.FunkinSprite;
 import mikolka.funkin.players.PlayableCharacter;
 import mikolka.funkin.players.PlayerRegistry;
 import mikolka.funkin.players.PlayerData;
@@ -219,7 +220,7 @@ class FreeplayState extends MusicBeatSubstate
 
 	var funnyCam:FunkinCamera;
 	var rankCamera:FunkinCamera;
-	var rankBg:FunkinSprite;
+	var rankBg:mikolka.funkin.FunkinSprite;
 	var rankVignette:FlxSprite;
 
 	var backingCard:Null<BackingCard> = null;
