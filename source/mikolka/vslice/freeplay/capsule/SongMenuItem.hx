@@ -1,5 +1,6 @@
 package mikolka.vslice.freeplay.capsule;
 
+import mikolka.funkin.FunkinSprite;
 import mikolka.funkin.AtlasText.AtlasFont;
 import mikolka.compatibility.VsliceOptions;
 import mikolka.funkin.freeplay.FreeplayStyle;
