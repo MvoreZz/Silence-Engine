@@ -1,5 +1,6 @@
 package mikolka.vslice.freeplay.backcards;
 
+import mikolka.funkin.players.PlayableCharacter;
 #if HSCRIPT_ALLOWED
 import mikolka.vslice.components.crash.UserErrorSubstate;
 import mikolka.vslice.freeplay.FreeplayState.ExitMoverData;

@@ -1,5 +1,6 @@
 package mikolka.vslice.freeplay.backcards;
 
+import mikolka.funkin.players.PlayableCharacter;
 import mikolka.compatibility.freeplay.FreeplayHelpers;
 import mikolka.compatibility.VsliceOptions;
 import mikolka.vslice.freeplay.pslice.FreeplayColorTweener;
