@@ -3,6 +3,10 @@ package mikolka.vslice.freeplay;
 import mikolka.vslice.freeplay.capsule.SongMenuItem;
 import mikolka.vslice.freeplay.capsule.SongCapsuleGroup;
 import mikolka.funkin.custom.mobile.MobileScaleMode;
+import mikolka.funkin.players.PlayableCharacter;
+import mikolka.funkin.players.PlayerRegistry;
+import mikolka.funkin.players.PlayerData;
+import mikolka.funkin.Constants;
 import flixel.math.FlxRect;
 import mikolka.vslice.ui.MainMenuState;
 import mikolka.vslice.freeplay.backcards.LuaCard;
@@ -106,7 +110,7 @@ class FreeplayState extends MusicBeatSubstate
 	 */
 	final currentCharacterId:String;
 
-	final currentCharacter:PlayableCharacter;
+	final currentCharacter:mikolka.funkin.players.PlayableCharacter;
 
 	/**
 	 * For the audio preview, the duration of the fade-in effect.
