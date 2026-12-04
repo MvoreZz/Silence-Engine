@@ -1,4 +1,5 @@
 package mikolka.funkin.players;
+import mikolka.funkin.players.PlayerRegistry;
 /**
  * I figured that since the way player select screen works might not be obvious at first I will explain it here
  * 

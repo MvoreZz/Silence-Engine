@@ -1,5 +1,7 @@
 package mikolka.funkin.players;
 
+import mikolka.funkin.Constants;
+import mikolka.funkin.players.PlayerRegistry;
 import mikolka.funkin.Scoring.ScoringRank;
 import mikolka.funkin.players.PlayerData.PlayerResultsAnimationData;
 import mikolka.funkin.players.PlayerData.PlayerCharSelectData;
