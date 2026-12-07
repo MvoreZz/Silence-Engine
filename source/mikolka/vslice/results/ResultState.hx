@@ -1,5 +1,16 @@
 package mikolka.vslice.results;
 
+import mikolka.funkin.Constants;
+import mikolka.funkin.ScoringRank;
+import mikolka.vslice.results.SaveScoreData;
+import mikolka.vslice.results.ResultScore;
+import mikolka.vslice.results.TallyCounter;
+import mikolka.vslice.results.ClearPercentCounter;
+import mikolka.funkin.FunkinSound;
+import mikolka.funkin.utils.HapticUtil;
+import mikolka.funkin.utils.BitmapUtil;
+import mikolka.vslice.freeplay.FreeplayDJ;
+import mikolka.funkin.players.PlayerFreeplayDJData;
 import mikolka.funkin.players.PlayerRegistry;
 import mikolka.funkin.players.PlayableCharacter;
 import mikolka.funkin.custom.mobile.MobileScaleMode;
