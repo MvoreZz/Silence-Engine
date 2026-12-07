@@ -1,5 +1,8 @@
 package mikolka.vslice.ui.title;
 
+import mikolka.funkin.Constants;
+import mikolka.funkin.custom.NativeFileSystem;
+import mikolka.funkin.utils.HapticUtil;
 import mikolka.compatibility.VsliceOptions;
 import flixel.group.FlxGroup;
 

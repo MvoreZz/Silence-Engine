@@ -1,4 +1,5 @@
 package mikolka.vslice.ui.title;
+import mikolka.funkin.utils.ArrayTools;
 #if VIDEOS_ALLOWED
 import mikolka.compatibility.ModsHelper;
 #if hxCodec
