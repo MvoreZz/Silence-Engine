@@ -1,5 +1,8 @@
 package mikolka.editors;
 
+import mikolka.funkin.players.PlayableCharacter;
+import mikolka.funkin.players.PlayerRegistry;
+import mikolka.funkin.FlxAtlasSprite;
 import mikolka.funkin.custom.mobile.MobileScaleMode;
 import mikolka.editors.forms.CharSelectDialogBox;
 import mikolka.vslice.components.crash.UserErrorSubstate;
