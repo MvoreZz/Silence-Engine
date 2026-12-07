@@ -1,5 +1,6 @@
 package mikolka.vslice;
 
+import mikolka.funkin.custom.NativeFileSystem;
 import mikolka.compatibility.ModsHelper;
 import mikolka.vslice.components.crash.UserErrorSubstate;
 import mikolka.compatibility.VsliceOptions;

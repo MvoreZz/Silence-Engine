@@ -1,5 +1,9 @@
 package mikolka.vslice;
 
+import mikolka.funkin.Constants;
+import mikolka.funkin.utils.StringTools;
+import mikolka.funkin.freeplay.album.Album;
+import mikolka.funkin.FlxAtlasSprite;
 import mikolka.funkin.custom.NativeFileSystem;
 import mikolka.vslice.freeplay.DifficultyStars;
 #if sys import mikolka.vslice.components.crash.Logger; #end
