@@ -1,5 +1,6 @@
 package mikolka.vslice.freeplay.capsule;
 
+import mikolka.vslice.freeplay.capsule.SongCapsuleGroup;
 class CapsuleNumber extends FlxSprite
 {
 	public var digit(default, set):Int = 0;

@@ -1,5 +1,7 @@
 package mikolka.vslice.freeplay.capsule;
 
+import mikolka.funkin.utils.MathUtil;
+import mikolka.vslice.freeplay.capsule.SongMenuItem;
 import mikolka.funkin.custom.mobile.MobileScaleMode;
 
 class CustomAnimControl {

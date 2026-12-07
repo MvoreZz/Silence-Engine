@@ -1,5 +1,6 @@
 package mikolka.vslice.freeplay.capsule;
 
+import mikolka.funkin.ScoringRank;
 import mikolka.funkin.Scoring.ScoringRank;
 import openfl.display.BlendMode;
 

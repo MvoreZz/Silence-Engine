@@ -1,5 +1,7 @@
 package mikolka.vslice.freeplay.capsule;
 
+import mikolka.funkin.ScoringRank;
+import mikolka.funkin.utils.SpriteTools;
 import mikolka.funkin.FunkinSprite;
 import mikolka.funkin.AtlasText.AtlasFont;
 import mikolka.compatibility.VsliceOptions;
