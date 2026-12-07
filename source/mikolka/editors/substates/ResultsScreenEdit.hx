@@ -1,5 +1,10 @@
 package mikolka.editors.substates;
 
+import mikolka.funkin.ScoringRank;
+import mikolka.funkin.FunkinSound;
+import mikolka.funkin.utils.BitmapUtil;
+import mikolka.funkin.players.PlayableCharacter;
+import mikolka.funkin.FunkinSprite;
 import mikolka.funkin.custom.mobile.MobileScaleMode;
 import mikolka.vslice.components.crash.UserErrorSubstate;
 import mikolka.editors.forms.ResultsDialogBox;

@@ -1,5 +1,8 @@
 package mikolka.editors.substates;
 
+import mikolka.vslice.freeplay.FreeplayDJ;
+import mikolka.funkin.players.PlayableCharacter;
+import mikolka.funkin.FlxAtlasSprite;
 import mikolka.vslice.freeplay.FreeplayState;
 import mikolka.funkin.custom.mobile.MobileScaleMode;
 import mikolka.compatibility.funkin.FunkinPath;
