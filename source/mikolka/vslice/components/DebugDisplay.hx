@@ -1,5 +1,6 @@
 package mikolka.vslice.components;
 
+import mikolka.funkin.utils.MemoryUtil;
 import flixel.util.FlxStringUtil;
 import mikolka.funkin.stats.FunkinStatsGraph;
 import openfl.display.Shape;

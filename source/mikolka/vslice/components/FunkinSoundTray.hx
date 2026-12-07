@@ -1,5 +1,7 @@
 package mikolka.vslice.components;
 
+import mikolka.funkin.FunkinSound;
+import mikolka.funkin.utils.MathUtil;
 import mikolka.compatibility.VsliceOptions;
 import flixel.system.ui.FlxSoundTray;
 import openfl.display.Bitmap;
