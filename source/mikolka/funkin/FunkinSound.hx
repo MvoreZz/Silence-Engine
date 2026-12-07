@@ -1,5 +1,6 @@
 package mikolka.funkin;
 
+import mikolka.funkin.custom.NativeFileSystem;
 import mikolka.funkin.sound.FlxPartialSound;
 import openfl.media.Sound;
 import mikolka.vslice.freeplay.FreeplayState;

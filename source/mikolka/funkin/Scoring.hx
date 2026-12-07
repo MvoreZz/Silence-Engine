@@ -1,5 +1,6 @@
 package mikolka.funkin;
 
+import mikolka.vslice.results.SaveScoreData;
 import mikolka.vslice.results.Tallies.SaveScoreData;
 #if LEGACY_PSYCH
 import Highscore;
