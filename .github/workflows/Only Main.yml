@@ -25,8 +25,7 @@ jobs:
   build-android:
     name: Build Android
     needs: get-commit-hash
-    runs-on: macos-latest
-    timeout-minutes: 60
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -103,8 +102,7 @@ jobs:
   build-ios:
     name: Build iOS
     needs: get-commit-hash
-    runs-on: macos-latest
-    timeout-minutes: 60
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -136,7 +134,7 @@ jobs:
           echo "=== Haxelib List (after force set) ==="
           haxelib list
 
-      - name: Patch hxcpp for macOS / Xcode
+      - name: Patch hxcpp for macOS 15 / Xcode 16
         shell: bash
         run: |
           ZUTIL="$HOME/haxelib/hxcpp/git/project/thirdparty/zlib-1.2.13/zutil.h"
@@ -185,4 +183,38 @@ jobs:
           name: iOSBuild
           path: export/release/ios/build/Release-iphoneos/*-release.ipa
           if-no-files-found: error
-          
+
+ #  Releaser:
+#    name: Releaser
+#    needs: [get-commit-hash, build-android, build-ios]
+#    runs-on: ubuntu-latest
+#    permissions: write-all
+#
+#    steps:
+#      - name: Download Android Build
+#        uses: actions/download-artifact@v4
+#        with:
+#          name: androidBuild
+#          path: /home/runner/artifacts/android
+#
+#      - name: Move Android APK
+#        run: mv /home/runner/artifacts/android/*.apk /home/runner/Silence-Engine-Android.apk
+#
+#      - name: Download iOS Build
+#        uses: actions/download-artifact@v4
+#        with:
+#          name: iOSBuild
+#          path: /home/runner/artifacts/ios
+#
+#      - name: Move iOS IPA
+#        run: mv /home/runner/artifacts/ios/*.ipa /home/runner/Silence-Engine-IOS.ipa
+#
+#      - name: Publish Release
+#        uses: softprops/action-gh-release@v2
+#        with:
+#          name: "DevBuild ${{ needs.get-commit-hash.outputs.commit_hash }}"
+#          tag_name: "devbuild-${{ needs.get-commit-hash.outputs.commit_hash }}"
+#          prerelease: true
+#          files: |
+#            /home/runner/Silence-Engine-Android.apk
+#            /home/runner/Silence-Engine-IOS.ipa
