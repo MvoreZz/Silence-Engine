@@ -1,5 +1,7 @@
 package mikolka.vslice.freeplay;
 
+import mikolka.funkin.utils.SortUtil;
+import mikolka.vslice.freeplay.DifficultyStars;
 import mikolka.funkin.FunkinSprite;
 import mikolka.funkin.FlxAtlasSprite;
 import mikolka.funkin.custom.mobile.MobileScaleMode;

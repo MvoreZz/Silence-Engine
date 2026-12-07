@@ -1,5 +1,9 @@
 package mikolka.vslice.freeplay;
 
+import mikolka.funkin.players.PlayableCharacter;
+import mikolka.funkin.Constants;
+import mikolka.funkin.FunkinSound;
+import mikolka.funkin.players.PlayerFreeplayDJData;
 import mikolka.funkin.players.PlayerRegistry;
 import mikolka.funkin.FlxAtlasSprite;
 import mikolka.funkin.players.PlayerData.PlayerFreeplayDJData;

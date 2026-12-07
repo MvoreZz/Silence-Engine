@@ -1,5 +1,6 @@
 package mikolka.vslice.freeplay;
 
+import mikolka.vslice.freeplay.capsule.SongMenuItem;
 import flixel.graphics.frames.FlxAtlasFrames;
 import flixel.util.FlxSignal.FlxTypedSignal;
 import mikolka.compatibility.freeplay.FreeplaySongData;

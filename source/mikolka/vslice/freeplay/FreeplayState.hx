@@ -1,5 +1,18 @@
 package mikolka.vslice.freeplay;
 
+import mikolka.funkin.ScoringRank;
+import mikolka.funkin.FunkinSound;
+import mikolka.funkin.utils.HapticUtil;
+import mikolka.funkin.utils.SortUtil;
+import mikolka.funkin.utils.MathUtil;
+import mikolka.funkin.freeplay.album.Album;
+import mikolka.vslice.freeplay.AlbumRoll;
+import mikolka.vslice.freeplay.LetterSort;
+import mikolka.vslice.freeplay.FreeplayDJ;
+import mikolka.vslice.freeplay.DifficultySprite;
+import mikolka.vslice.freeplay.DifficultySelector;
+import mikolka.vslice.freeplay.DifficultyStars;
+import mikolka.vslice.freeplay.FreeplayScore;
 import mikolka.funkin.Constants;
 import mikolka.funkin.players.PlayerRegistry;
 import mikolka.funkin.players.PlayableCharacter;
