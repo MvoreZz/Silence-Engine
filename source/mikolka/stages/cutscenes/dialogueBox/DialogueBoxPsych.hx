@@ -1,5 +1,6 @@
 package mikolka.stages.cutscenes.dialogueBox;
 
+import mikolka.funkin.custom.NativeFileSystem;
 #if !LEGACY_PSYCH
 import substates.PauseSubState;
 #end

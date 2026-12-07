@@ -1,5 +1,6 @@
 package mikolka.stages.cutscenes.dialogueBox;
 
+import mikolka.funkin.custom.NativeFileSystem;
 import mikolka.compatibility.VsliceOptions;
 import mikolka.compatibility.funkin.FunkinPath;
 import haxe.Json;
