@@ -1,5 +1,6 @@
 package mikolka.vslice.freeplay.obj;
 
+import mikolka.funkin.ScoringRank;
 import mikolka.funkin.Scoring.ScoringRank;
 
 abstract class SngCapsuleData{
