@@ -1,5 +1,6 @@
 package mikolka.vslice.freeplay.backcards;
 
+import mikolka.funkin.utils.BitmapUtil;
 import mikolka.funkin.FunkinSprite;
 import mikolka.funkin.FlxAtlasSprite;
 import mikolka.compatibility.VsliceOptions;

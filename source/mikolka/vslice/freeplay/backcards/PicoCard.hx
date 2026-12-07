@@ -1,5 +1,7 @@
 package mikolka.vslice.freeplay.backcards;
 
+import mikolka.funkin.utils.BitmapUtil;
+import mikolka.vslice.freeplay.backcards.BackingCard;
 import mikolka.funkin.players.PlayableCharacter;
 import mikolka.funkin.FlxAtlasSprite;
 import flixel.addons.display.FlxBackdrop;

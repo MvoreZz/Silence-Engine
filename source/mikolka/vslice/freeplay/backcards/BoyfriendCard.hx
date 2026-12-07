@@ -1,5 +1,7 @@
 package mikolka.vslice.freeplay.backcards;
 
+import mikolka.vslice.freeplay.FreeplayDJ;
+import mikolka.vslice.freeplay.backcards.BackingCard;
 import mikolka.funkin.players.PlayableCharacter;
 import mikolka.compatibility.freeplay.FreeplayHelpers;
 import mikolka.compatibility.VsliceOptions;
