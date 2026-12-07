@@ -1,5 +1,7 @@
 package mikolka.funkin.custom;
 
+import mikolka.funkin.players.PlayerData;
+import mikolka.funkin.custom.NativeFileSystem;
 import mikolka.compatibility.funkin.FunkinPath;
 import haxe.Json;
 

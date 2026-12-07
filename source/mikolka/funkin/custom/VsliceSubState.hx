@@ -1,5 +1,6 @@
 package mikolka.funkin.custom;
 
+import mikolka.funkin.utils.SortUtil;
 import mikolka.compatibility.freeplay.FreeplayHelpers;
 import flixel.FlxBasic;
 import flixel.util.FlxSort;
