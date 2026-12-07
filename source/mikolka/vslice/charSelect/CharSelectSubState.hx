@@ -1,5 +1,6 @@
 package mikolka.vslice.charSelect;
 
+import mikolka.funkin.Constants;
 import mikolka.funkin.FunkinSprite;
 import flixel.group.FlxGroup;
 import mikolka.funkin.custom.mobile.MobileScaleMode;
