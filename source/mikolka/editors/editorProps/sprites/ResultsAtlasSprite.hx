@@ -1,5 +1,6 @@
 package mikolka.editors.editorProps.sprites;
 
+import mikolka.funkin.FlxAtlasSprite;
 import mikolka.editors.editorProps.sprites.IResultsSprite;
 import mikolka.funkin.players.PlayerData.PlayerResultsAnimationData;
 import mikolka.compatibility.funkin.FunkinPath;
