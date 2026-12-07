@@ -1,5 +1,6 @@
 package mikolka.funkin.utils;
 
+import mikolka.funkin.Constants;
 import mikolka.compatibility.VsliceOptions;
 import flixel.tweens.FlxTween;
 import flixel.math.FlxMath;
