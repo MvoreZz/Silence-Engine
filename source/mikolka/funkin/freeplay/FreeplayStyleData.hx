@@ -1,5 +1,6 @@
 package mikolka.funkin.freeplay;
 
+import mikolka.funkin.freeplay.FreeplayStyle;
 import mikolka.funkin.AnimationData;
 
 /**

@@ -1,5 +1,7 @@
 package mikolka.funkin.freeplay;
 
+import mikolka.funkin.custom.PsliceRegistry;
+import mikolka.funkin.freeplay.FreeplayStyle;
 class FreeplayStyleRegistry extends PsliceRegistry {
     public static var instance:FreeplayStyleRegistry = new FreeplayStyleRegistry();
     public function new() {
