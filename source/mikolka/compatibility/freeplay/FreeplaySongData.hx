@@ -1,5 +1,7 @@
 package mikolka.compatibility.freeplay;
 
+import mikolka.funkin.ScoringRank;
+import mikolka.funkin.custom.NativeFileSystem;
 import mikolka.vslice.freeplay.obj.SngCapsuleData;
 import mikolka.vslice.freeplay.pslice.BPMCache;
 import mikolka.funkin.Scoring.ScoringRank;

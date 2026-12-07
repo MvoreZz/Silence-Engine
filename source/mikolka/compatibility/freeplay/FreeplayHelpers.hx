@@ -1,5 +1,8 @@
 package mikolka.compatibility.freeplay;
 
+import mikolka.compatibility.freeplay.FreeplaySongData;
+import mikolka.funkin.custom.NativeFileSystem;
+import mikolka.funkin.FunkinSound;
 import haxe.Exception;
 import backend.StageData;
 import options.GameplayChangersSubstate;
