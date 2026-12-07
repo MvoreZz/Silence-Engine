@@ -1,6 +1,7 @@
 package mikolka.funkin.freeplay.album;
 
 
+import mikolka.funkin.freeplay.album.Album;
 /**
  * A type definition for the data for an album of songs.
  * It includes things like what graphics to display in Freeplay.

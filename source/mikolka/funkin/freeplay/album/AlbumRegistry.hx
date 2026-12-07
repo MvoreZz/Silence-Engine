@@ -1,5 +1,6 @@
 package mikolka.funkin.freeplay.album;
 
+import mikolka.funkin.custom.PsliceRegistry;
 import mikolka.funkin.freeplay.album.AlbumData;
 
 
