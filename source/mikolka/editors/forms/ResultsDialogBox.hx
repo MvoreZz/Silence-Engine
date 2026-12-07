@@ -1,5 +1,6 @@
 package mikolka.editors.forms;
 
+import mikolka.funkin.ScoringRank;
 import mikolka.funkin.players.PlayerData.PlayerResultsAnimationData;
 import mikolka.editors.editorProps.ResultsPropsGrp.ResultsProp;
 import mikolka.editors.substates.ResultsScreenEdit;

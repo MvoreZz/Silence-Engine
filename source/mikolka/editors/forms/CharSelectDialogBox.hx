@@ -1,5 +1,6 @@
 package mikolka.editors.forms;
 
+import mikolka.funkin.players.PlayableCharacter;
 import mikolka.vslice.components.crash.UserErrorSubstate;
 #if !LEGACY_PSYCH  import states.editors.content.FileDialogHandler; #end
 import mikolka.editors.editorProps.CharJson;

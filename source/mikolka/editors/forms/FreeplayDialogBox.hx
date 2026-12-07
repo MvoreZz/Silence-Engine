@@ -1,5 +1,7 @@
 package mikolka.editors.forms;
 
+import mikolka.vslice.freeplay.FreeplayDJ;
+import mikolka.funkin.FlxAtlasSprite;
 import haxe.Exception;
 import mikolka.vslice.components.crash.UserErrorSubstate;
 import mikolka.vslice.freeplay.BGScrollingText;
