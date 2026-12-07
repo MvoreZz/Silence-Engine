@@ -1,5 +1,7 @@
 package mikolka.stages.objects;
 
+import mikolka.funkin.FunkinSound;
+import mikolka.funkin.FlxAtlasSprite;
 import mikolka.compatibility.funkin.FunkinPath;
 #if !LEGACY_PSYCH
 import cutscenes.CutsceneHandler;
