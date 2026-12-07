@@ -1,5 +1,6 @@
 package mikolka.stages.scripts;
 
+import mikolka.funkin.utils.ArrayTools;
 class VSliceEvents extends BaseStage {
     private var zoomTween:FlxTween;
     private var camTween:FlxTween;
