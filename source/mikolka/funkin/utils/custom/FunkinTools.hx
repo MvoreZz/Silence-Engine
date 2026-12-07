@@ -1,5 +1,7 @@
 package mikolka.funkin.utils.custom;
 
+import mikolka.funkin.ScoringRank;
+import mikolka.vslice.results.SaveScoreData;
 import mikolka.vslice.results.Tallies.SaveScoreData;
 import mikolka.funkin.Scoring.ScoringRank;
 import flixel.graphics.FlxGraphic;
