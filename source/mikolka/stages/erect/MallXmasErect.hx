@@ -1,5 +1,6 @@
 package mikolka.stages.erect;
 
+import mikolka.funkin.FlxAtlasSprite;
 import mikolka.stages.scripts.PicoCapableStage;
 import flixel.system.debug.watch.Tracker;
 import mikolka.compatibility.funkin.FunkinPath;
