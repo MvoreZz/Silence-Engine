@@ -1,5 +1,6 @@
 package mikolka.stages.cutscenes;
 
+import mikolka.funkin.FunkinSound;
 #if !LEGACY_PSYCH
 import objects.Character;
 import cutscenes.CutsceneHandler;

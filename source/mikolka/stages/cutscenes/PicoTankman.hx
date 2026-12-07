@@ -1,5 +1,7 @@
 package mikolka.stages.cutscenes;
 
+import mikolka.funkin.FunkinSprite;
+import mikolka.funkin.FlxAtlasSprite;
 import openfl.filters.ShaderFilter;
 import shaders.DropShadowScreenspace;
 import mikolka.stages.erect.TankErect;

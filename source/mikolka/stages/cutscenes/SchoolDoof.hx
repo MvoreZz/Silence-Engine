@@ -1,5 +1,6 @@
 package mikolka.stages.cutscenes;
 
+import mikolka.funkin.custom.NativeFileSystem;
 import mikolka.compatibility.VsliceOptions;
 #if !LEGACY_PSYCH
 import cutscenes.CutsceneHandler;
