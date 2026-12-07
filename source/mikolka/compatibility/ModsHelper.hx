@@ -1,5 +1,6 @@
 package mikolka.compatibility;
 
+import mikolka.funkin.custom.NativeFileSystem;
 import backend.CacheSystem;
 import openfl.filters.BitmapFilter;
 import flixel.util.FlxSort;
