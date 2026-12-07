@@ -1,5 +1,6 @@
 package mikolka.editors.editorProps;
 
+import mikolka.funkin.FlxAtlasSprite;
 import mikolka.vslice.components.crash.UserErrorSubstate;
 import flxanimate.animate.FlxSymbol;
 

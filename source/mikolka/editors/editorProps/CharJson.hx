@@ -1,5 +1,8 @@
 package mikolka.editors.editorProps;
 
+import mikolka.funkin.players.PlayableCharacter;
+import mikolka.vslice.freeplay.FreeplayDJ;
+import mikolka.funkin.players.PlayerFreeplayDJData;
 import mikolka.funkin.players.PlayerData;
 import haxe.Json;
 

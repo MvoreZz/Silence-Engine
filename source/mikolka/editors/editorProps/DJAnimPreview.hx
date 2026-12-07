@@ -1,5 +1,8 @@
 package mikolka.editors.editorProps;
 
+import mikolka.vslice.freeplay.FreeplayDJ;
+import mikolka.funkin.players.PlayableCharacter;
+import mikolka.funkin.FlxAtlasSprite;
 class DJAnimPreview extends AnimPreview {
     public var dj:PlayableCharacter;
     public var offsets:Array<Array<Float>>;
