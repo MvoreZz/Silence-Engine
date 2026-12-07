@@ -1,5 +1,10 @@
 package mikolka.funkin.players;
 
+import mikolka.funkin.players.PlayableCharacter;
+import mikolka.funkin.custom.NativeFileSystem;
+import mikolka.funkin.custom.PsliceRegistry;
+import mikolka.vslice.freeplay.FreeplayDJ;
+import mikolka.funkin.players.PlayerFreeplayDJData;
 import mikolka.compatibility.ModsHelper;
 import haxe.Json;
 import mikolka.funkin.players.PlayerData;

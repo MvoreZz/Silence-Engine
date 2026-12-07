@@ -1,5 +1,7 @@
 package mikolka.funkin.players;
 
+import mikolka.funkin.players.PlayableCharacter;
+import mikolka.vslice.freeplay.FreeplayDJ;
 import mikolka.compatibility.funkin.FunkinPath as Paths;
 
 @:nullSafety

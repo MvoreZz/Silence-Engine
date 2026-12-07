@@ -1,5 +1,9 @@
 package mikolka.funkin.players;
 
+import mikolka.funkin.ScoringRank;
+import mikolka.funkin.freeplay.FreeplayStyle;
+import mikolka.vslice.freeplay.FreeplayDJ;
+import mikolka.funkin.players.PlayerFreeplayDJData;
 import mikolka.funkin.Constants;
 import mikolka.funkin.players.PlayerRegistry;
 import mikolka.funkin.Scoring.ScoringRank;
