@@ -1,8 +1,6 @@
 package mikolka.vslice.results;
 
 import mikolka.funkin.Constants;
-import mikolka.funkin.ScoringRank;
-import mikolka.vslice.results.SaveScoreData;
 import mikolka.vslice.results.ResultScore;
 import mikolka.vslice.results.TallyCounter;
 import mikolka.vslice.results.ClearPercentCounter;
@@ -29,6 +27,7 @@ import mikolka.vslice.freeplay.FreeplayState;
 import flixel.addons.transition.FlxTransitionableState;
 import mikolka.vslice.StickerSubState;
 import mikolka.funkin.Scoring;
+import mikolka.funkin.Scoring.ScoringRank;
 import shaders.LeftMaskShader;
 import flixel.FlxSprite;
 
