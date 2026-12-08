@@ -3,15 +3,14 @@ package mikolka.funkin.custom;
 import haxe.io.Path;
 import openfl.media.Sound;
 import openfl.display.BitmapData;
-#if (!NATIVE_LOOKUP && !OPENFL_LOOKUP)
-#error "You need to have enabled either OpenFL, or FileSystem lookup to compile this app!"
-#end
-#if OPENFL_LOOKUP
+// Psych / mobile: auto-enable lookups without project.xml defines
+#if (OPENFL_LOOKUP || openfl)
 import lime.utils.Assets;
 import openfl.utils.Assets as OpenFlAssets;
 #end
-#if NATIVE_LOOKUP
+#if (NATIVE_LOOKUP || sys)
 import sys.FileSystem as FileSystem;
+import sys.io.File;
 #end
 
 /**
@@ -27,7 +26,7 @@ class NativeFileSystem
 	public static function getContent(path:String):Null<String>
 	{
 		var isModded = path.startsWith("mods");
-		#if OPENFL_LOOKUP
+		#if (OPENFL_LOOKUP || openfl)
 		if (!isModded)
 		{
 			var openfl_content = (openFlAssets.contains(path)) ? Assets.getText(path) : null;
@@ -36,8 +35,8 @@ class NativeFileSystem
 		}
 		#end
 
-		#if NATIVE_LOOKUP
-		#if OPENFL_LOOKUP
+		#if (NATIVE_LOOKUP || sys)
+		#if (OPENFL_LOOKUP || openfl)
 		if (!isModded)
 			return null;
 		#end
@@ -55,16 +54,16 @@ class NativeFileSystem
 	{
 		var isModded = path.startsWith("mods");
 
-		#if OPENFL_LOOKUP
-		if (#if NATIVE_LOOKUP !isModded && #end openFlAssets.contains(path))
+		#if (OPENFL_LOOKUP || openfl)
+		if (#if (NATIVE_LOOKUP || sys) !isModded && #end openFlAssets.contains(path))
 		{
 			var result = OpenFlAssets.getBitmapData(path);
 			return result;
 		}
 		#end
 
-		#if NATIVE_LOOKUP
-		#if OPENFL_LOOKUP
+		#if (NATIVE_LOOKUP || sys)
+		#if (OPENFL_LOOKUP || openfl)
 		if (!isModded)
 			return null;
 		#end
@@ -90,7 +89,7 @@ class NativeFileSystem
 	{
 		var isModded = path.startsWith("mods");
 
-		#if OPENFL_LOOKUP
+		#if (OPENFL_LOOKUP || openfl)
 		if (!isModded)
 		{
 			if (openFlAssets.contains(path))
@@ -106,8 +105,8 @@ class NativeFileSystem
 		}
 		#end
 
-		#if NATIVE_LOOKUP
-		#if OPENFL_LOOKUP
+		#if (NATIVE_LOOKUP || sys)
+		#if (OPENFL_LOOKUP || openfl)
 		if (!isModded)
 			return null;
 		#end
@@ -126,7 +125,7 @@ class NativeFileSystem
 	{
 		var isModded = path.startsWith("mods");
 
-		#if OPENFL_LOOKUP
+		#if (OPENFL_LOOKUP || openfl)
 		if (!isModded)
 		{
 			var isFile = openFlAssets.contains(path);
@@ -139,8 +138,8 @@ class NativeFileSystem
 		}
 		#end
 
-		#if NATIVE_LOOKUP
-		#if OPENFL_LOOKUP
+		#if (NATIVE_LOOKUP || sys)
+		#if (OPENFL_LOOKUP || openfl)
 		if (!isModded)
 			return false;
 		#end
@@ -158,8 +157,8 @@ class NativeFileSystem
 	{
 		var isModded = directory.startsWith("mods");
 
-		#if OPENFL_LOOKUP
-		if (#if NATIVE_LOOKUP !isModded #else true #end)
+		#if (OPENFL_LOOKUP || openfl)
+		if (#if (NATIVE_LOOKUP || sys) !isModded #else true #end)
 		{
 			var dirs:Array<String> = [];
 			if (!directory.endsWith("/"))
@@ -184,7 +183,7 @@ class NativeFileSystem
 		}
 		#end
 
-		#if NATIVE_LOOKUP
+		#if (NATIVE_LOOKUP || sys)
 		var testdir = getPathLike(directory);
 		if (testdir != null)
 		{
@@ -216,15 +215,15 @@ class NativeFileSystem
 		var timeStart = Sys.cpuTime();
 		#end
 
-		#if OPENFL_LOOKUP
+		#if (OPENFL_LOOKUP || openfl)
 		if (!result && !isModded)
 		{
 			result = openFlAssets.filter(folder -> folder.startsWith(directory) && folder != directory).length > 0;
 		}
 		#end
 
-		#if NATIVE_LOOKUP
-		#if OPENFL_LOOKUP
+		#if (NATIVE_LOOKUP || sys)
+		#if (OPENFL_LOOKUP || openfl)
 		if (!isModded)
 			return false;
 		#end
@@ -239,7 +238,7 @@ class NativeFileSystem
 	// Not available without sys
 	public static function createDirectory(modFolder:String)
 	{
-		#if NATIVE_LOOKUP
+		#if (NATIVE_LOOKUP || sys)
 		sys.FileSystem.createDirectory(addCwd(modFolder));
 		#else
 		trace("We have no FileSystem under us! We can't make new dirs!");
@@ -249,7 +248,7 @@ class NativeFileSystem
 	// Not available without sys
 	public static function deleteFile(s:String)
 	{
-		#if NATIVE_LOOKUP
+		#if (NATIVE_LOOKUP || sys)
 		sys.FileSystem.deleteFile(addCwd(s));
 		#else
 		trace("We have no FileSystem under us! We can't delete this!");
