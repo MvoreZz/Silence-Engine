@@ -71,6 +71,14 @@ import states.TitleState;
 	public var legacyMainMenu:Bool = false;
 	public var pSliceFreeplay:Bool = false; // P-Slice freeplay menu
 	public var pSliceResults:Bool = false; // P-Slice results screen
+	// P-Slice / V-Slice option bridges (used by mikolka.compatibility.VsliceOptions)
+	public var vsliceFreeplayColors:Bool = true;
+	public var vsliceSpecialCards:Bool = true;
+	public var vsliceLegacyBar:Bool = false;
+	public var vsliceNaughtyness:Bool = false;
+	public var lastFreeplayMod:String = '||bf'; // "mod_dir||char_name"
+	public var loggingType:String = 'None';
+	public var vibrating:Bool = false;
 	public var gameplaySettings:Map<String, Dynamic> = [
 		'scrollspeed' => 1.0,
 		'scrolltype' => 'multiplicative', 
