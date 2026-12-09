@@ -30,10 +30,10 @@ import states.editors.CharacterEditorState;
 import substates.PauseSubState;
 import substates.GameOverSubstate;
 
-import mikolka.vslice.results.ResultState;
-import mikolka.vslice.results.Tallies.SaveScoreData;
-import mikolka.funkin.Scoring;
-import mikolka.funkin.Scoring.ScoringRank;
+import vslice.menus.results.ResultState;
+import vslice.menus.results.Tallies.SaveScoreData;
+import vslice.funkin.Scoring;
+import vslice.funkin.Scoring.ScoringRank;
 
 #if !flash
 import openfl.filters.ShaderFilter;
