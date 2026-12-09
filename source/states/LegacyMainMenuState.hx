@@ -10,8 +10,8 @@ import options.OptionsState;
 class LegacyMainMenuState extends MusicBeatState
 {
 	public static var psychEngineVersion:String = '0.7.3';
-	public static var silenceEngineName:String = 'Silence Engine'; 
-	public static var silenceEngineVersion:String = '1.3.0';// This is also used for Discord RPC
+	public static var silenceEngineName:String = 'Silence Engine';
+	public static var silenceEngineVersion:String = '1.3.0'; //This is also used for Discord RPC
 	public static var curSelected:Int = 0;
 
 	var menuItems:FlxTypedGroup<FlxSprite>;
@@ -177,7 +177,7 @@ class LegacyMainMenuState extends MusicBeatState
 								MusicBeatState.switchState(new StoryMenuState());
 							case 'freeplay':
 								if (ClientPrefs.data.pSliceFreeplay)
-									MusicBeatState.switchState(new mikolka.vslice.freeplay.FreeplayState());
+									MusicBeatState.switchState(vslice.menus.freeplay.FreeplayState.build());
 								else
 									MusicBeatState.switchState(new FreeplayState());
 
