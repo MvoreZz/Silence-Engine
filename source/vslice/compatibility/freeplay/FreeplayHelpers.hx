@@ -1,5 +1,8 @@
 package vslice.compatibility.freeplay;
 
+import backend.freeplay.FreeplayCatalog;
+import backend.freeplay.FreeplayCatalog.FreeplayRowSource;
+
 import backend.CustomFadeTransition;
 import backend.WeekData;
 import vslice.menus.states.SongPrepareState;
@@ -66,7 +69,7 @@ class FreeplayHelpers
 				rest.push(item);
 		}
 
-		var sources:Array<backend.freeplay.FreeplayRowSource> = [];
+		var sources:Array<FreeplayRowSource> = [];
 		for (i in 0...rest.length)
 			sources.push({index: i, name: rest[i].songName, folder: rest[i].folder});
 
@@ -157,11 +160,12 @@ class FreeplayHelpers
 
 	public static function loadDiffsFromWeek(songData:FreeplaySongData)
 	{
-		Mods.useSongFolder(songData.folder, function()
-		{
-			PlayState.storyWeek = songData.levelId; // TODO
-			Difficulty.loadFromWeek();
-		});
+		var prev = Mods.currentModDirectory;
+		if (songData.folder != null && songData.folder.length > 0)
+			Mods.currentModDirectory = songData.folder;
+		PlayState.storyWeek = songData.levelId;
+		Difficulty.loadFromWeek();
+		Mods.currentModDirectory = prev;
 	}
 
 	public static function getDifficultyName()

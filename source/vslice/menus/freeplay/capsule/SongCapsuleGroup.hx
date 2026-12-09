@@ -79,7 +79,7 @@ class SongCapsuleGroup extends FlxTypedGroup<SongMenuItem> {
 			cap.songText.resetText();
 			cap.kill();
 		}
-		activeSongItems.clear();
+		while (activeSongItems.length > 0) activeSongItems.pop();
 		var recycledSongCards = findSongItems(songList);
 
 		randomCapsule.initPosition(FlxG.width, 0);

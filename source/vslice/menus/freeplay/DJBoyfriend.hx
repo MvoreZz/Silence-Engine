@@ -1,5 +1,10 @@
 package vslice.menus.freeplay;
 
+import vslice.funkin.Constants;
+import vslice.funkin.players.PlayerRegistry;
+import vslice.funkin.FunkinSound;
+import vslice.funkin.players.PlayableCharacter;
+import vslice.funkin.FlxAtlasSprite;
 import vslice.funkin.players.PlayerData.PlayerFreeplayDJData;
 import vslice.compatibility.funkin.FunkinPath as Paths;
 

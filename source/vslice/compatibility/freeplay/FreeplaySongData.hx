@@ -1,5 +1,9 @@
 package vslice.compatibility.freeplay;
 
+import Lambda;
+
+import vslice.funkin.Scoring;
+import vslice.funkin.players.Save;
 import backend.fs.DirCache;
 
 import vslice.menus.freeplay.obj.SngCapsuleData;
@@ -486,7 +490,7 @@ class FreeplaySongData extends SngCapsuleData
 		}
 
 		levelName = leWeek.weekName;
-		this.songDifficulties = leWeek.difficulties.extractWeeks();
+		this.songDifficulties = leWeek.difficulties;
 		this.folder = leWeek.folder;
 
 		if (this.folder != null && this.folder.length > 0)
@@ -576,7 +580,7 @@ class FreeplaySongData extends SngCapsuleData
 
 	public function updateIsNewTag()
 	{
-		if(!metaAllowNew && !ClientPrefs.data.vsliceForceNewTag){
+		if(!metaAllowNew && !false){
 			isNew = false;
 			return;
 		}
@@ -611,11 +615,17 @@ class FreeplaySongData extends SngCapsuleData
 		var leWeek:WeekData = WeekData.weeksLoaded.get(WeekData.weeksList[levelId]);
 		Difficulty.loadFromWeek(leWeek);
 		var want:String = currentDifficulty != null ? currentDifficulty.trim().toLowerCase() : '';
-		var idx:Int = Difficulty.list.findIndex(s -> s.trim().toLowerCase() == want);
+		var idx:Int = -1;
+		for (i in 0...Difficulty.list.length) {
+			if (Difficulty.list[i] != null && Difficulty.list[i].trim().toLowerCase() == want) { idx = i; break; }
+		}
 		if (idx < 0 && songDifficulties != null && songDifficulties.length > 0)
 		{
 			Difficulty.copyFrom(songDifficulties);
-			idx = Difficulty.list.findIndex(s -> s.trim().toLowerCase() == want);
+			idx = -1;
+			for (i in 0...Difficulty.list.length) {
+				if (Difficulty.list[i] != null && Difficulty.list[i].trim().toLowerCase() == want) { idx = i; break; }
+			}
 		}
 		return idx;
 	}

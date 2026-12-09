@@ -129,7 +129,7 @@ class MobileScaleMode extends BaseScaleMode
     updateDeviceSize(Width, Height);
     updateDeviceCutout(Width, Height);
     #if mobile
-    updateDeviceNotch(mobile.backend.ScreenUtil.getNotchRect());
+    updateDeviceNotch(flixel.math.FlxRect.get(0,0,0,0));
     #end
     updateScaleOffset();
     updateGamePosition();

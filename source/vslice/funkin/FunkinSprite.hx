@@ -1,5 +1,6 @@
 package vslice.funkin;
 
+import vslice.funkin.utils.custom.FunkinTools;
 import vslice.compatibility.VsliceOptions;
 
 class FunkinSprite extends FlxSprite

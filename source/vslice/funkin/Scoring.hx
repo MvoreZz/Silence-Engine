@@ -41,7 +41,7 @@ class Scoring
 				return null;
 			var sngScore = Highscore.songScores.get(formattedSngName);
 			var sngAccuracy = Highscore.songRating.get(formattedSngName);
-			var sngFC = Highscore.songFCState.get(formattedSngName);
+			var sngFC = null;
 			return Scoring.calculateRankFromData(sngScore, sngAccuracy, sngFC);
 		}
 

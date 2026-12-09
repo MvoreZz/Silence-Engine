@@ -1,5 +1,6 @@
 package vslice.menus.freeplay.capsule;
 
+import vslice.funkin.utils.MathUtil;
 import vslice.funkin.custom.mobile.MobileScaleMode;
 
 class CustomAnimControl {

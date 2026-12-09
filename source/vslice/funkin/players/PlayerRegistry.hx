@@ -1,5 +1,8 @@
 package vslice.funkin.players;
 
+import vslice.funkin.utils.custom.FunkinTools;
+using vslice.funkin.utils.custom.FunkinTools;
+import vslice.funkin.players.PlayableCharacter;
 import vslice.compatibility.ModsHelper;
 import vslice.funkin.custom.PsliceRegistry;
 import vslice.funkin.players.PlayerData;

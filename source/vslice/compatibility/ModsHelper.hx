@@ -1,5 +1,6 @@
 package vslice.compatibility;
 
+import vslice.funkin.custom.NativeFileSystem;
 import backend.CacheSystem;
 import openfl.filters.BitmapFilter;
 import flixel.util.FlxSort;
@@ -80,7 +81,7 @@ class ModsHelper {
 		if(NativeFileSystem.exists('mods/videos/commercials'))dirsToList.push('mods/videos/commercials/');
 		Mods.loadTopMod();
 		var modsToSearch = Mods.getGlobalMods();
-		modsToSearch.pushUnique(Mods.currentModDirectory);
+		if (modsToSearch.indexOf(Mods.currentModDirectory) < 0) modsToSearch.push(Mods.currentModDirectory);
 		modsToSearch = modsToSearch.filter(s -> NativeFileSystem.exists('mods/$s/videos/commercials')).map(s -> 'mods/$s/videos/commercials');
 		
 		dirsToList = dirsToList.concat(modsToSearch);

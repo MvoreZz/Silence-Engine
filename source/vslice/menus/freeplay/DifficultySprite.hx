@@ -29,7 +29,7 @@ class DifficultySprite extends FlxSprite
 	{
 		super();
 		difficultyId = diffId;
-		spriteDiffId = Difficulty.getSpriteDiffId(diffId);
+		spriteDiffId = diffId;
 
 		var tex:FlxGraphic = null;
 		var loadedAnimated:Bool = false;
@@ -104,7 +104,7 @@ class DifficultySprite extends FlxSprite
 	function resolveDifficultyColor(diffId:String):FlxColor
 	{
 		// Türkçe adlar da İngilizce renk sabitleriyle eşleşsin
-		var id = Difficulty.getSpriteDiffId(diffId);
+		var id = diffId;
 
 		// Standart zorluklar için direkt sabit renk
 		switch (id)

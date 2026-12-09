@@ -1,5 +1,14 @@
 package vslice.menus.freeplay;
 
+import vslice.funkin.Constants;
+import vslice.funkin.players.PlayerRegistry;
+import vslice.funkin.Scoring;
+import vslice.funkin.utils.MathUtil;
+import vslice.funkin.utils.SortUtil;
+import vslice.funkin.utils.TimerUtil;
+import vslice.funkin.FunkinSound;
+import vslice.funkin.FunkinSprite;
+
 #if TOUCH_CONTROLS_ALLOWED
 import mobile.objects.TouchButton;
 import mobile.objects.TouchZone;
@@ -62,8 +71,6 @@ import flixel.tweens.FlxEase;
 import flixel.tweens.FlxTween;
 import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
-import openfl.events.KeyboardEvent;
-import lime.system.Clipboard;
 import options.GameplayChangersSubstate;
 import substates.ResetScoreSubState;
 

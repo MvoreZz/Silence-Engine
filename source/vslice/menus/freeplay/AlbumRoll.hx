@@ -1,5 +1,8 @@
 package vslice.menus.freeplay;
 
+import vslice.funkin.utils.SortUtil;
+import vslice.funkin.FunkinSprite;
+import vslice.funkin.FlxAtlasSprite;
 import vslice.funkin.custom.mobile.MobileScaleMode;
 import vslice.funkin.freeplay.album.AlbumRegistry;
 import vslice.funkin.freeplay.album.Album;

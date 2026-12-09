@@ -1,5 +1,10 @@
 package vslice.menus.results;
 
+import vslice.funkin.Constants;
+import vslice.funkin.players.PlayerRegistry;
+import vslice.funkin.custom.FreeplayMeta;
+import vslice.funkin.utils.BitmapUtil;
+import vslice.funkin.FunkinSound;
 import vslice.funkin.custom.mobile.MobileScaleMode;
 import haxe.Exception;
 import vslice.compatibility.ModsHelper;
@@ -98,13 +103,13 @@ class ResultState extends MusicBeatSubState
     songName.text = params.title;
     songName.letterSpacing = -15;
     songName.angle = -4.4;
-    var difColor = PlayState.storyDifficultyColor;
+    var difColor = 0xFFFFFFFF;
     var fractal = difColor.redFloat*0.33;
     difColor.greenFloat = Math.max(difColor.greenFloat,fractal);
 
     difficulty = new FlxBitmapText(FlxBitmapFont.fromMonospace(Paths.image("resultScreen/tardlingSpritesheet"), fontLetters, FlxPoint.get(49, 62)));
     difficulty.text = FreeplayHelpers.getDifficultyName();
-    difficulty.color = difColor;
+    difficulty.color = FlxColor.fromInt(difColor);
     difficulty.letterSpacing = -11;
     difficulty.angle = -4.4;
 

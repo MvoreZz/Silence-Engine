@@ -1,6 +1,8 @@
 package vslice.compatibility.funkin;
 
-import backend.CacheSystem;
+import vslice.funkin.custom.NativeFileSystem;
+import vslice.funkin.FunkinSound;
+import backend.Paths; // CacheSystem optional
 import flixel.graphics.FlxGraphic;
 import openfl.media.Sound;
 import flixel.graphics.frames.FlxAtlasFrames;
@@ -59,6 +61,6 @@ class FunkinPath {
         }
 
     public static function clearUnusedMemory() { 
-        CacheSystem.clearUnusedMemory();
+        Paths.clearUnusedMemory();
     }
 }
