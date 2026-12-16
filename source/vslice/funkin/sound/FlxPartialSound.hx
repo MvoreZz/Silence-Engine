@@ -166,8 +166,8 @@ class FlxPartialSound
 							oggFullBytes.blit(0, oggBytesIntro, 0, oggBytesIntro.length);
 							oggFullBytes.blit(oggBytesIntro.length, fullAssOgg, 0, fullAssOgg.length);
 							@:privateAccess{
-								oggBytesIntro.b.clear();
-								fullAssOgg.b.clear();
+								// oggBytesIntro.b.clear();
+								// fullAssOgg.b.clear();
 							}
 							input.close();
 
@@ -256,7 +256,7 @@ class FlxPartialSound
 		#if js
 		data.b.slice(0,0);
 		#else
-		data.b.clear();
+		// data.b.clear();
 		#end
 		return output;
 	}

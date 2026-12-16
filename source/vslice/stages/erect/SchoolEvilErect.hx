@@ -1,5 +1,6 @@
 package vslice.stages.erect;
 
+import vslice.funkin.utils.custom.FunkinTools;
 import shaders.DropShadowShader;
 import shaders.WiggleEffectRuntime;
 import vslice.stages.cutscenes.SchoolDoof;

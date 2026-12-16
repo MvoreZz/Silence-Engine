@@ -1,5 +1,6 @@
 package vslice.menus.charSelect;
 
+import vslice.funkin.players.PlayerRegistry;
 import haxe.Exception;
 import vslice.funkin.FlxAtlasSprite;
 import vslice.funkin.FramesJSFLParser;

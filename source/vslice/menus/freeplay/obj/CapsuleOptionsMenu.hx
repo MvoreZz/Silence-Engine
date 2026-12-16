@@ -1,5 +1,6 @@
 package vslice.menus.freeplay.obj;
 
+import vslice.funkin.FunkinSprite;
 import shaders.PureColor;
 using vslice.funkin.utils.StringTools;
 

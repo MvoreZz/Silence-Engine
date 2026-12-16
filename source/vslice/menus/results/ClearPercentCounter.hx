@@ -1,5 +1,6 @@
 package vslice.menus.results;
 
+import vslice.funkin.FunkinSprite;
 import shaders.PureColor;
 import flixel.FlxSprite;
 import flixel.group.FlxGroup.FlxTypedGroup;

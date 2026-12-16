@@ -1,5 +1,6 @@
 package vslice.funkin.utils;
 
+import vslice.funkin.Constants;
 import vslice.compatibility.VsliceOptions;
 import flixel.tweens.FlxTween;
 import flixel.math.FlxMath;

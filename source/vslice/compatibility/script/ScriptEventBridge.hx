@@ -1,5 +1,6 @@
 package vslice.compatibility.script;
 
+import vslice.funkin.FunkinSprite;
 import psychlua.LuaUtils;
 
 /**

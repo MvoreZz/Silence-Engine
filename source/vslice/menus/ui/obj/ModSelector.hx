@@ -1,5 +1,6 @@
 package vslice.menus.ui.obj;
 
+import vslice.funkin.custom.NativeFileSystem;
 import vslice.compatibility.ModsHelper;
 import vslice.menus.charSelect.CharSelectSubState;
 

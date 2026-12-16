@@ -1,5 +1,6 @@
 package vslice.funkin.custom;
 
+import vslice.funkin.utils.SortUtil;
 import vslice.compatibility.freeplay.FreeplayHelpers;
 import flixel.FlxBasic;
 import flixel.util.FlxSort;

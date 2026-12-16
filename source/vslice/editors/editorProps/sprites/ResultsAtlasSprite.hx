@@ -1,5 +1,6 @@
 package vslice.editors.editorProps.sprites;
 
+import vslice.funkin.FlxAtlasSprite;
 import vslice.editors.editorProps.sprites.IResultsSprite;
 import vslice.funkin.players.PlayerData.PlayerResultsAnimationData;
 import vslice.compatibility.funkin.FunkinPath;

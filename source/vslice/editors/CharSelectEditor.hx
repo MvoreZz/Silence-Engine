@@ -1,5 +1,8 @@
 package vslice.editors;
 
+import vslice.funkin.players.PlayerRegistry;
+import vslice.funkin.players.PlayableCharacter;
+import vslice.funkin.FlxAtlasSprite;
 import vslice.funkin.custom.mobile.MobileScaleMode;
 import vslice.editors.forms.CharSelectDialogBox;
 import vslice.menus.components.crash.UserErrorSubstate;

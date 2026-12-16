@@ -1,5 +1,6 @@
 package vslice.stages.erect;
 
+import vslice.funkin.FlxAtlasSprite;
 import vslice.stages.scripts.PicoCapableStage;
 import flixel.system.debug.watch.Tracker;
 import vslice.compatibility.funkin.FunkinPath;

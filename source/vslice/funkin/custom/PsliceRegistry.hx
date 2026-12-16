@@ -1,5 +1,6 @@
 package vslice.funkin.custom;
 
+import vslice.funkin.custom.NativeFileSystem;
 import haxe.Json;
 import haxe.io.Path;
 import StringTools;

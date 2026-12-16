@@ -1,5 +1,6 @@
 package vslice.funkin;
 
+import vslice.funkin.custom.NativeFileSystem;
 import vslice.funkin.sound.FlxPartialSound;
 import openfl.media.Sound;
 import vslice.menus.freeplay.FreeplayState;

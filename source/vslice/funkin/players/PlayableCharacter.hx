@@ -1,5 +1,8 @@
 package vslice.funkin.players;
 
+import vslice.funkin.Constants;
+import vslice.funkin.players.PlayerRegistry;
+import vslice.funkin.Scoring;
 import vslice.funkin.Scoring.ScoringRank;
 import vslice.funkin.players.PlayerData.PlayerResultsAnimationData;
 import vslice.funkin.players.PlayerData.PlayerCharSelectData;

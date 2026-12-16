@@ -1,5 +1,6 @@
 package vslice.stages.erect;
 
+import vslice.funkin.utils.custom.FunkinTools;
 import vslice.stages.scripts.PicoCapableStage;
 import vslice.compatibility.VsliceOptions;
 import shaders.RainShader;

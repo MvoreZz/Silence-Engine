@@ -1,5 +1,10 @@
 package vslice.editors.substates;
 
+import vslice.funkin.Scoring;
+import vslice.funkin.utils.BitmapUtil;
+import vslice.funkin.FunkinSound;
+import vslice.funkin.players.PlayableCharacter;
+import vslice.funkin.FunkinSprite;
 import vslice.funkin.custom.mobile.MobileScaleMode;
 import vslice.menus.components.crash.UserErrorSubstate;
 import vslice.editors.forms.ResultsDialogBox;

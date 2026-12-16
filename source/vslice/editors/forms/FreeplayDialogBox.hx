@@ -1,5 +1,6 @@
 package vslice.editors.forms;
 
+import vslice.funkin.FlxAtlasSprite;
 import haxe.Exception;
 import vslice.menus.components.crash.UserErrorSubstate;
 import vslice.menus.freeplay.BGScrollingText;

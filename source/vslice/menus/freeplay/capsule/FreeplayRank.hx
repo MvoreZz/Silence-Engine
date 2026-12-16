@@ -1,5 +1,6 @@
 package vslice.menus.freeplay.capsule;
 
+import vslice.funkin.Scoring;
 import vslice.funkin.Scoring.ScoringRank;
 import openfl.display.BlendMode;
 

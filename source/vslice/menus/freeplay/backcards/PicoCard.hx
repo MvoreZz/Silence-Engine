@@ -1,5 +1,7 @@
 package vslice.menus.freeplay.backcards;
 
+import vslice.funkin.utils.BitmapUtil;
+import vslice.funkin.FlxAtlasSprite;
 import flixel.addons.display.FlxBackdrop;
 import vslice.compatibility.freeplay.FreeplayHelpers;
 import vslice.menus.freeplay.FreeplayState;

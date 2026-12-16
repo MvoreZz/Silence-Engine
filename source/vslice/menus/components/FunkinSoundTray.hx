@@ -1,5 +1,7 @@
 package vslice.menus.components;
 
+import vslice.funkin.utils.MathUtil;
+import vslice.funkin.FunkinSound;
 import vslice.compatibility.VsliceOptions;
 import flixel.system.ui.FlxSoundTray;
 import openfl.display.Bitmap;

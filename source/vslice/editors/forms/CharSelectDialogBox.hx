@@ -1,5 +1,6 @@
 package vslice.editors.forms;
 
+import vslice.funkin.players.PlayableCharacter;
 import vslice.menus.components.crash.UserErrorSubstate;
 #if !LEGACY_PSYCH  import states.editors.content.FileDialogHandler; #end
 import vslice.editors.editorProps.CharJson;

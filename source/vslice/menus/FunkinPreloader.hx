@@ -1,5 +1,7 @@
 package vslice.menus;
 
+import vslice.funkin.Constants;
+import vslice.funkin.FlxAtlasSprite;
 import vslice.funkin.custom.NativeFileSystem;
 import vslice.menus.freeplay.DifficultyStars;
 #if sys import vslice.menus.components.crash.Logger; #end

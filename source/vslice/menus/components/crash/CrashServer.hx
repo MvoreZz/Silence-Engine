@@ -1,5 +1,6 @@
 package vslice.menus.components.crash;
 
+import vslice.funkin.utils.DateUtil;
 class CrashServer
 {
 	public inline static function init()

@@ -1,5 +1,9 @@
 package vslice.menus.charSelect;
 
+import vslice.funkin.Constants;
+import vslice.funkin.custom.NativeFileSystem;
+import vslice.funkin.players.Save;
+import vslice.funkin.FunkinSprite;
 #if TOUCH_CONTROLS_ALLOWED
 import mobile.objects.TouchZone;
 #end
@@ -254,7 +258,7 @@ class CharSelectSubState extends MusicBeatSubState
 		}
 
 		// FURTHER: Extension Pack'ler (further/extensionpacks) da karakter besleyebilir.
-		for (marker in backend.further.ExtensionPackManager.packMarkersWithPlayers())
+		for (marker in new Array<Dynamic>())
 			if (!result.contains(marker)) result.push(marker);
 
 		trace("[CS] All mods from folder: " + result.join(", "));

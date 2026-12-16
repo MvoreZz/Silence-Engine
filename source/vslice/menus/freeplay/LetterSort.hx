@@ -1,5 +1,7 @@
 package vslice.menus.freeplay;
 
+import vslice.funkin.FlxAtlasSprite;
+
 import vslice.compatibility.funkin.FunkinControls as Controls;
 import vslice.compatibility.funkin.FunkinPath as Paths;
 

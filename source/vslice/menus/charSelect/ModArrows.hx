@@ -1,5 +1,6 @@
 package vslice.menus.charSelect;
 
+import vslice.funkin.utils.TimerUtil;
 import vslice.compatibility.funkin.FunkinControls;
 import vslice.menus.ui.obj.ModSelector;
 

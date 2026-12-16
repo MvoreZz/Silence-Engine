@@ -1,5 +1,7 @@
 package vslice.funkin.custom;
 
+import vslice.funkin.utils.custom.FunkinTools;
+using vslice.funkin.utils.custom.FunkinTools;
 import haxe.Json;
 
 class FreeplayMetaJSON {

@@ -1,5 +1,6 @@
 package vslice.editors.forms;
 
+import vslice.funkin.Scoring;
 import vslice.funkin.players.PlayerData.PlayerResultsAnimationData;
 import vslice.editors.editorProps.ResultsPropsGrp.ResultsProp;
 import vslice.editors.substates.ResultsScreenEdit;

@@ -1,5 +1,7 @@
 package vslice.stages.cutscenes;
 
+import vslice.funkin.FunkinSprite;
+import vslice.funkin.FlxAtlasSprite;
 import openfl.filters.ShaderFilter;
 import shaders.DropShadowScreenspace;
 import vslice.stages.erect.TankErect;

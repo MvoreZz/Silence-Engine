@@ -1,5 +1,7 @@
 package vslice.editors.editorProps;
 
+import vslice.funkin.players.PlayableCharacter;
+import vslice.funkin.FlxAtlasSprite;
 class DJAnimPreview extends AnimPreview {
     public var dj:PlayableCharacter;
     public var offsets:Array<Array<Float>>;

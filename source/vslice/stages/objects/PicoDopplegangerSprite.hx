@@ -1,5 +1,7 @@
 package vslice.stages.objects;
 
+import vslice.funkin.FunkinSound;
+import vslice.funkin.FlxAtlasSprite;
 import vslice.compatibility.funkin.FunkinPath;
 #if !LEGACY_PSYCH
 import cutscenes.CutsceneHandler;

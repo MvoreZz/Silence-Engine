@@ -1,5 +1,6 @@
 package vslice.editors.editorProps;
 
+import vslice.funkin.players.PlayableCharacter;
 import vslice.funkin.players.PlayerData;
 import haxe.Json;
 

@@ -1,5 +1,8 @@
 package vslice.menus.freeplay.capsule;
 
+import vslice.funkin.Scoring;
+import vslice.funkin.AtlasText;
+import vslice.funkin.FunkinSprite;
 import vslice.funkin.AtlasText.AtlasFont;
 import vslice.compatibility.VsliceOptions;
 import vslice.funkin.freeplay.FreeplayStyle;

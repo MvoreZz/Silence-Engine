@@ -1,5 +1,6 @@
 package vslice.stages.cutscenes;
 
+import vslice.funkin.custom.NativeFileSystem;
 import vslice.compatibility.VsliceOptions;
 #if !LEGACY_PSYCH
 import cutscenes.CutsceneHandler;

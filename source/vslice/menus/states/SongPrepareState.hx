@@ -92,7 +92,7 @@ class SongPrepareState extends MusicBeatState
 			var instPath = '${Paths.formatToSongPath(targetInstId)}/Inst.ogg';
 			if (Paths.fileExists(instPath, AssetType.BINARY, false, "songs"))
 			{
-				PlayState.altInstrumentals = targetInstId;
+				// PlayState.altInstrumentals = targetInstId;
 			}
 			else
 			{
@@ -107,7 +107,7 @@ class SongPrepareState extends MusicBeatState
 		}
 		else
 		{
-			PlayState.altInstrumentals = null;
+			// PlayState.altInstrumentals = null;
 		}
 
 		var songLowercase:String = Paths.formatToSongPath(cap.getNativeSongId());

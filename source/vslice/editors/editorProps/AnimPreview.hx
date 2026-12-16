@@ -1,5 +1,6 @@
 package vslice.editors.editorProps;
 
+import vslice.funkin.FlxAtlasSprite;
 import vslice.menus.components.crash.UserErrorSubstate;
 import flxanimate.animate.FlxSymbol;
 

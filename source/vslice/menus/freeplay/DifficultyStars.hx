@@ -1,5 +1,6 @@
 package vslice.menus.freeplay;
 
+import vslice.funkin.FlxAtlasSprite;
 import vslice.compatibility.VsliceOptions;
 import shaders.HSVShader;
 import vslice.menus.freeplay.obj.FreeplayFlames;

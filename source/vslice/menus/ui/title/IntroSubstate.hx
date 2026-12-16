@@ -1,5 +1,7 @@
 package vslice.menus.ui.title;
 
+import vslice.funkin.Constants;
+import vslice.funkin.custom.NativeFileSystem;
 import vslice.compatibility.VsliceOptions;
 import flixel.group.FlxGroup;
 

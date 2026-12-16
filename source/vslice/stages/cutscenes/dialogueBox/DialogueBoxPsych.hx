@@ -1,5 +1,6 @@
 package vslice.stages.cutscenes.dialogueBox;
 
+import vslice.funkin.custom.NativeFileSystem;
 #if !LEGACY_PSYCH
 import substates.PauseSubState;
 #end

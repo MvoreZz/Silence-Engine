@@ -1,5 +1,6 @@
 package vslice.menus.freeplay.backcards;
 
+import vslice.funkin.players.PlayableCharacter;
 import vslice.compatibility.freeplay.FreeplayHelpers;
 import vslice.compatibility.VsliceOptions;
 import vslice.menus.freeplay.pslice.FreeplayColorTweener;

@@ -1,5 +1,6 @@
 package vslice.stages.cutscenes;
 
+import vslice.funkin.FunkinSound;
 #if !LEGACY_PSYCH
 import objects.Character;
 import cutscenes.CutsceneHandler;

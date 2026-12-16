@@ -1,5 +1,7 @@
 package vslice.editors.substates;
 
+import vslice.funkin.players.PlayableCharacter;
+import vslice.funkin.FlxAtlasSprite;
 import vslice.menus.freeplay.FreeplayState;
 import vslice.funkin.custom.mobile.MobileScaleMode;
 import vslice.compatibility.funkin.FunkinPath;

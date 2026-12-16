@@ -1,5 +1,6 @@
 package vslice.scripting;
 
+import vslice.funkin.FunkinSprite;
 import polymod.hscript.HScriptedClass;
 
 /**

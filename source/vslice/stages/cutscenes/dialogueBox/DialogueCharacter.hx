@@ -1,5 +1,6 @@
 package vslice.stages.cutscenes.dialogueBox;
 
+import vslice.funkin.custom.NativeFileSystem;
 import vslice.compatibility.VsliceOptions;
 import vslice.compatibility.funkin.FunkinPath;
 import haxe.Json;

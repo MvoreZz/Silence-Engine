@@ -1,5 +1,8 @@
 package vslice.menus.freeplay.backcards;
 
+import vslice.funkin.custom.NativeFileSystem;
+import vslice.funkin.utils.TimerUtil;
+import vslice.funkin.players.PlayableCharacter;
 #if HSCRIPT_ALLOWED
 import vslice.menus.components.crash.UserErrorSubstate;
 import vslice.menus.freeplay.FreeplayState.ExitMoverData;

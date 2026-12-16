@@ -1,5 +1,7 @@
 package vslice.menus.freeplay.obj;
 
+import vslice.funkin.custom.FreeplayMeta;
+import vslice.funkin.Scoring;
 import vslice.funkin.Scoring.ScoringRank;
 
 abstract class SngCapsuleData{

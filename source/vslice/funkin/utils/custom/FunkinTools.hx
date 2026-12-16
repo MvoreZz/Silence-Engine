@@ -1,5 +1,7 @@
 package vslice.funkin.utils.custom;
 
+import vslice.funkin.custom.FreeplayMeta;
+import vslice.funkin.Scoring;
 import vslice.menus.results.Tallies.SaveScoreData;
 import vslice.funkin.Scoring.ScoringRank;
 import flixel.graphics.FlxGraphic;

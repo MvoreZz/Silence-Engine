@@ -1,5 +1,7 @@
 package vslice.scripting;
 
+import vslice.funkin.utils.MathUtil;
+import vslice.funkin.FunkinSound;
 #if POLYMOD_ALLOWED
 import sys.FileSystem;
 import sys.io.File;

@@ -1,5 +1,6 @@
 package vslice.funkin.utils;
 
+import vslice.funkin.custom.NativeFileSystem;
 import haxe.io.Path;
 import lime.utils.Bytes;
 

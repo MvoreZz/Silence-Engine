@@ -1,5 +1,7 @@
 package vslice.menus.components.crash;
 
+import vslice.funkin.utils.custom.FunkinTools;
+import vslice.funkin.utils.TimerUtil;
 import vslice.funkin.custom.mobile.MobileScaleMode;
 import vslice.compatibility.VsliceOptions;
 import vslice.compatibility.ModsHelper;

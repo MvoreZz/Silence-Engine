@@ -1,5 +1,6 @@
 package vslice.funkin.freeplay;
 
+import vslice.funkin.custom.PsliceRegistry;
 class FreeplayStyleRegistry extends PsliceRegistry {
     public static var instance:FreeplayStyleRegistry = new FreeplayStyleRegistry();
     public function new() {

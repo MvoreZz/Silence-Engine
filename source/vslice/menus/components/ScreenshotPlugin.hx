@@ -1,5 +1,7 @@
 package vslice.menus.components;
 
+import vslice.funkin.utils.FileUtil;
+import vslice.funkin.utils.DateUtil;
 import vslice.compatibility.funkin.FunkinControls;
 import vslice.menus.components.crash.UserErrorSubstate;
 import vslice.compatibility.VsliceOptions;

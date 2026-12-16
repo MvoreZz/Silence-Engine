@@ -1,5 +1,6 @@
 package vslice.funkin.players;
 
+import vslice.funkin.players.PlayableCharacter;
 import vslice.compatibility.funkin.FunkinPath as Paths;
 
 @:nullSafety

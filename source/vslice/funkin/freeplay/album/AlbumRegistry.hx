@@ -1,5 +1,8 @@
 package vslice.funkin.freeplay.album;
 
+import vslice.funkin.utils.custom.FunkinTools;
+using vslice.funkin.utils.custom.FunkinTools;
+import vslice.funkin.custom.PsliceRegistry;
 import vslice.funkin.freeplay.album.AlbumData;
 
 class AlbumRegistry extends PsliceRegistry
