@@ -102,5 +102,7 @@ class FreeplayCatalog
 	}
 
 	public static function saveAfterHydrate():Void {}
+	public static function toggleCollapsed(id:String):Void {}
+	public static function consumePendingApply():Bool return false;
 	public static function reload():Void { _entries = null; ensureLoaded(); }
 }
