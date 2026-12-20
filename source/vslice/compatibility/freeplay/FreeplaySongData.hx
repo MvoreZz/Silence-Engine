@@ -477,10 +477,18 @@ class FreeplaySongData extends SngCapsuleData
 		}
 
 		levelName = leWeek.weekName;
-		if (Std.isOfType(leWeek.difficulties, Array))
-			this.songDifficulties = cast leWeek.difficulties;
-		else if (leWeek.difficulties != null && Std.string(leWeek.difficulties).length > 0)
-			this.songDifficulties = [for (s in Std.string(leWeek.difficulties).split(',')) StringTools.trim(s)].filter(s -> s.length > 0);
+		// WeekData.difficulties is String on stock Psych — never assign directly to Array
+		var rawDiffs:String = leWeek.difficulties != null ? Std.string(leWeek.difficulties) : '';
+		if (rawDiffs.length > 0)
+		{
+			var parsed:Array<String> = [];
+			for (s in rawDiffs.split(','))
+			{
+				var d = StringTools.trim(s);
+				if (d.length > 0) parsed.push(d);
+			}
+			this.songDifficulties = parsed.length > 0 ? parsed : (Difficulty.defaultList != null ? Difficulty.defaultList.copy() : ['easy', 'normal', 'hard']);
+		}
 		else
 			this.songDifficulties = Difficulty.defaultList != null ? Difficulty.defaultList.copy() : ['easy', 'normal', 'hard'];
 		this.folder = leWeek.folder;
