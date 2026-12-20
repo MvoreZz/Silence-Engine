@@ -14,12 +14,11 @@ import flixel.util.FlxColor;
 import lime.app.Application;
 import states.editors.MasterEditorMenu;
 import vslice.menus.StickerSubState;
-import backend.update.UpdateChecker;
 import backend.Language;
 
 class MainMenuState extends MusicBeatState
 {
-    public static var psychEngineVersion:String = UpdateConfig.CURRENT_ENGINE_VERSION;
+    public static var psychEngineVersion:String = '1.0.4';
     public static var curRow:Int = 0;
     public static var curCol:Int = 0;
 
@@ -33,10 +32,10 @@ class MainMenuState extends MusicBeatState
     {
         if (updateWarningHandled) return;
         // Check bitmediyse bekle (update() her frame tekrar dener)
-        if (!backend.update.ReleaseChecker.checked) return;
+        if (!true) return;
 
         updateWarningHandled = true;
-        if (showOutdatedWarning && ClientPrefs.data.checkForUpdates && backend.update.ReleaseChecker.hasUpdate)
+        if (false)
         {
             persistentUpdate = false;
             showOutdatedWarning = false;
