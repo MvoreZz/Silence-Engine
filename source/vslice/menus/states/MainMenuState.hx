@@ -1,5 +1,15 @@
 package vslice.menus.states;
 
+import states.OptionsState;
+
+import states.CreditsState;
+
+import states.FreeplayState;
+
+import states.StoryMenuState;
+
+import backend.MusicBeatState;
+
 import flixel.FlxG;
 import flixel.FlxObject;
 import flixel.FlxSprite;
@@ -231,10 +241,7 @@ class MainMenuState extends MusicBeatState
             }
         }
 				
-		var profileBox = new objects.ProfileBox(FlxG.width - 290, 10);
-		profileBox.scrollFactor.set();
-		add(profileBox);
-		objects.SafeModeBadge.addTo(this);
+		// ProfileBox / SafeModeBadge not in stock Psych — skipped
 		
         camFollow = new FlxObject(FlxG.width / 2, FlxG.height / 2, 1, 1);
         add(camFollow);
@@ -270,8 +277,7 @@ class MainMenuState extends MusicBeatState
         // Güncelleme varsa (TitleState kontrolünden bayrak set edildiyse)
         // MODS iteminin sağ üstünde belirir: zıplar → sağa-sola → aşağı iner.
         // Güncelleme mağazadan yapılınca clearModpackUpdates() ile bir daha çıkmaz.
-        if (UpdateChecker.instance.hasPendingModpackUpdates)
-            setupModpackBadge();
+        // UpdateChecker not in stock Psych — skipped
     }
 
     function setupModpackBadge():Void
@@ -696,9 +702,9 @@ class MainMenuState extends MusicBeatState
             var targetScale = isSelected ? pos.scale * 1.12 : pos.scale * 0.9;
             var targetAlpha = isSelected ? 1.0 : 0.45;
 
-            item.scale.x = backend.FrameUtil.damp(item.scale.x, targetScale, 12, elapsed);
-            item.scale.y = backend.FrameUtil.damp(item.scale.y, targetScale, 12, elapsed);
-            item.alpha = backend.FrameUtil.damp(item.alpha, targetAlpha, 10, elapsed);
+            item.scale.x = FlxMath.lerp(item.scale.x, targetScale, Math.min(1, 12 * elapsed));
+            item.scale.y = FlxMath.lerp(item.scale.y, targetScale, Math.min(1, 12 * elapsed));
+            item.alpha = FlxMath.lerp(item.alpha, targetAlpha, Math.min(1, 10 * elapsed));
             item.updateHitbox();
 
             var targetX = pos.x - (item.width / 2);
@@ -710,15 +716,15 @@ class MainMenuState extends MusicBeatState
                 targetY += breatheOffset - 8;
             }
 
-            item.x = backend.FrameUtil.damp(item.x, targetX, 10, elapsed);
-            item.y = backend.FrameUtil.damp(item.y, targetY, 10, elapsed);
+            item.x = FlxMath.lerp(item.x, targetX, Math.min(1, 10 * elapsed));
+            item.y = FlxMath.lerp(item.y, targetY, Math.min(1, 10 * elapsed));
         }
 
         var selectedItem = getItemByOption(currentOption);
         if (selectedItem != null)
         {
             var targetCamY = FlxG.height / 2 + (curRow - 1) * 25;
-            camFollow.y = backend.FrameUtil.damp(camFollow.y, targetCamY, 5, elapsed);
+            camFollow.y = FlxMath.lerp(camFollow.y, targetCamY, Math.min(1, 5 * elapsed));
         }
     }
 
@@ -776,22 +782,22 @@ class MainMenuState extends MusicBeatState
         switch (option)
         {
             case 'story_mode':
-                MenuStyleRouter.goToStoryMode();
+                MusicBeatState.switchState(new states.StoryMenuState());
             case 'freeplay':
-                MenuStyleRouter.goToFreeplay();
+                MusicBeatState.switchState(new states.FreeplayState());
             #if MODS_ALLOWED
             case 'mods':
-                MenuStyleRouter.goToMods();
+                MusicBeatState.switchState(new states.ModsMenuState());
             #end
             #if ACHIEVEMENTS_ALLOWED
             case 'achievements':
                 MusicBeatState.switchState(new states.AchievementsMenuState());
             #end
             case 'credits':
-                MenuStyleRouter.goToCredits();
+                MusicBeatState.switchState(new states.CreditsState());
             case 'options':
                 options.OptionsState.onPlayState = false;
-                MenuStyleRouter.goToOptions();
+                MusicBeatState.switchState(new states.OptionsState());
                 if (PlayState.SONG != null)
                 {
                     PlayState.SONG.arrowSkin = null;
@@ -799,7 +805,7 @@ class MainMenuState extends MusicBeatState
                     PlayState.stageUI = 'normal';
                 }
             case 'gallery':
-                MusicBeatState.switchState(new states.GalleryState());
+                // GalleryState not in stock Psych
         }
     }
 
