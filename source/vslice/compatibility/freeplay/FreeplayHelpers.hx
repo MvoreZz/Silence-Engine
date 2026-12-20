@@ -97,7 +97,7 @@ class FreeplayHelpers
 				continue;
 
 			var sngCard = FreeplaySongData.fromEntry(entry);
-			if (!ClientPrefs.data.quickFreeplay)
+			if (!false)
 			{
 				// Full resolve already ran inside the constructor (light flag off).
 				backend.freeplay.FreeplayCatalog.captureFromHydrated(

@@ -1,5 +1,7 @@
 package vslice.compatibility.freeplay;
 
+import backend.Difficulty;
+
 import Lambda;
 
 import vslice.funkin.Scoring;
@@ -38,18 +40,18 @@ class FreeplaySongData extends SngCapsuleData
 	public function new(levelId:Int, songId:String, songCharacter:String, color:FlxColor)
 	{
 		super(levelId,songId,songCharacter,color);
-		this.isFav = ClientPrefs.data.favSongIds.contains(songId + this.levelName); // Save.instance.isSongFavorited(songId);
+		this.isFav = false;
 	}
 
 	public static function fromEntry(entry:FreeplayEntry):FreeplaySongData
 	{
 		var prev:Bool = SngCapsuleData.constructingLight;
-		SngCapsuleData.constructingLight = ClientPrefs.data.quickFreeplay;
+		SngCapsuleData.constructingLight = false;
 		var sng = new FreeplaySongData(entry.weekIndex, entry.songName, entry.songCharacter, entry.color);
 		SngCapsuleData.constructingLight = prev;
 		if (entry.folder != null && entry.folder.length > 0)
 			sng.folder = entry.folder;
-		if (ClientPrefs.data.quickFreeplay)
+		if (false)
 			sng.applyCatalog(entry);
 		else
 		{
@@ -109,7 +111,7 @@ class FreeplaySongData extends SngCapsuleData
 		this.songStartingBpm = entry.startingBpm;
 		this.skipMetaUpdate = true;
 		this.lightMode = true;
-		this.isFav = ClientPrefs.data.favSongIds.contains(this.songId + this.levelName);
+		this.isFav = false;
 
 		if (!this.songDifficulties.contains(currentDifficulty) && this.songDifficulties.length > 0)
 		{
@@ -129,7 +131,7 @@ class FreeplaySongData extends SngCapsuleData
 		if (isCategoryHeader || chartsHydrated)
 			return false;
 
-		if (!ClientPrefs.data.quickFreeplay && !lightMode)
+		if (!false && !lightMode)
 		{
 			chartsHydrated = true;
 			return false;
@@ -269,22 +271,7 @@ class FreeplaySongData extends SngCapsuleData
 	public function toggleFavorite():Bool
 	{
 		isFav = !isFav;
-
-		if (ClientPrefs.data.favSongIds == null)
-			ClientPrefs.data.favSongIds = [];
-
-		var key = this.songId + this.levelName;
-
-		if (isFav)
-		{
-			if (!ClientPrefs.data.favSongIds.contains(key))
-				ClientPrefs.data.favSongIds.push(key);
-		}
-		else
-		{
-			ClientPrefs.data.favSongIds.remove(key);
-		}
-
+		// favSongIds not stored on stock Psych SaveVariables
 		ClientPrefs.saveSettings();
 		return isFav;
 	}
@@ -476,7 +463,7 @@ class FreeplaySongData extends SngCapsuleData
 		if (isCategoryHeader)
 			return;
 
-		if (lightMode || SngCapsuleData.constructingLight || ClientPrefs.data.quickFreeplay)
+		if (lightMode || SngCapsuleData.constructingLight || false)
 		{
 			refreshScoreOnly();
 			return;
@@ -490,7 +477,12 @@ class FreeplaySongData extends SngCapsuleData
 		}
 
 		levelName = leWeek.weekName;
-		this.songDifficulties = leWeek.difficulties;
+		if (Std.isOfType(leWeek.difficulties, Array))
+			this.songDifficulties = cast leWeek.difficulties;
+		else if (leWeek.difficulties != null && Std.string(leWeek.difficulties).length > 0)
+			this.songDifficulties = [for (s in Std.string(leWeek.difficulties).split(',')) StringTools.trim(s)].filter(s -> s.length > 0);
+		else
+			this.songDifficulties = Difficulty.defaultList != null ? Difficulty.defaultList.copy() : ['easy', 'normal', 'hard'];
 		this.folder = leWeek.folder;
 
 		if (this.folder != null && this.folder.length > 0)
