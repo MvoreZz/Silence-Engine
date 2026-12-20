@@ -1743,7 +1743,7 @@ class FreeplayState extends MusicBeatSubstate
 
 			case ALL:
 
-			case /*FAVORITE*/ "___skip_fav":
+			case FAVORITE:
 				songsToFilter = songsToFilter.filter(str ->
 				{
 					if (str == null)
