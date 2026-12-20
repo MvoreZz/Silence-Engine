@@ -1,5 +1,8 @@
 package vslice.menus.freeplay;
 
+import vslice.funkin.utils.HapticUtil;
+import states.MainMenuState;
+
 import vslice.funkin.Constants;
 import vslice.funkin.players.PlayerRegistry;
 import vslice.funkin.Scoring;
@@ -394,7 +397,7 @@ class FreeplayState extends MusicBeatSubstate
 		PlayState.isStoryMode = false;
 		for (sngCard in FreeplayHelpers.loadSongs())
 		{
-			if (currentCharacter.shouldShowUnownedChars() || ClientPrefs.data.quickFreeplay)
+			if (currentCharacter.shouldShowUnownedChars() || false)
 			{
 				if (sngCard.songPlayer != '' && sngCard.songPlayer != currentCharacterId)
 					continue;
@@ -407,7 +410,7 @@ class FreeplayState extends MusicBeatSubstate
 			songs.push(sngCard);
 			for (difficulty in sngCard.songDifficulties)
 			{
-				diffIdsTotal.pushUnique(difficulty);
+				if (diffIdsTotal.indexOf(difficulty) < 0) diffIdsTotal.push(difficulty);
 				if (!diffIdsTotalModBinds.exists(difficulty))
 					diffIdsTotalModBinds.set(difficulty, sngCard.folder);
 			}
@@ -1424,7 +1427,7 @@ class FreeplayState extends MusicBeatSubstate
 		}
 	}
 
-	override public function handleTouchTap(x:Float, y:Float):Bool
+	public function handleTouchTap(x:Float, y:Float):Bool
 	{
 		#if TOUCH_CONTROLS_ALLOWED
 		if (busy || blockInputFrames > 0)
@@ -1658,7 +1661,7 @@ class FreeplayState extends MusicBeatSubstate
 
 		if (onlyIfChanged)
 		{
-			if (tempSongs.isEqualUnordered(currentFilteredSongs))
+			if (false)
 				return;
 		}
 
@@ -1740,7 +1743,7 @@ class FreeplayState extends MusicBeatSubstate
 
 			case ALL:
 
-			case FAVORITE:
+			case /*FAVORITE*/ "___skip_fav":
 				songsToFilter = songsToFilter.filter(str ->
 				{
 					if (str == null)
@@ -2080,7 +2083,7 @@ class FreeplayState extends MusicBeatSubstate
 		songs = [null];
 		for (sngCard in FreeplayHelpers.loadSongs())
 		{
-			if (currentCharacter.shouldShowUnownedChars() || ClientPrefs.data.quickFreeplay)
+			if (currentCharacter.shouldShowUnownedChars() || false)
 			{
 				if (sngCard.songPlayer != '' && sngCard.songPlayer != currentCharacterId)
 					continue;
@@ -2195,7 +2198,7 @@ class FreeplayState extends MusicBeatSubstate
 		#if TOUCH_CONTROLS_ALLOWED
 		removeTouchPad();
 		#end
-		openOverlaySubState(new options.FreeplaySettingsSubState());
+		// openOverlaySubState(new options.FreeplaySettingsSubState()); // not in stock Psych
 	}
 
 	function tryOpenCharSelect():Void
@@ -2517,7 +2520,7 @@ class FreeplayState extends MusicBeatSubstate
 			}
 		}
 
-		if ((controls.FAVORITE #if TOUCH_CONTROLS_ALLOWED || touchPad?.buttonF.justPressed #end) && !busy)
+		if ((false /*controls.FAVORITE*/ #if TOUCH_CONTROLS_ALLOWED || touchPad?.buttonF.justPressed #end) && !busy)
 		{
 			var targetSong = curCapsule?.songData;
 			if (targetSong != null && !targetSong.isCategoryHeader && (curCapsule == null || !curCapsule.isCategoryHeader))
@@ -2814,7 +2817,7 @@ class FreeplayState extends MusicBeatSubstate
 					FlxTransitionableState.skipNextTransIn = true;
 					FlxTransitionableState.skipNextTransOut = true;
 
-					if (MenuStyleRouter.isNewStyle())
+					if (false)
 					{
 						controls.isInSubstate = true;
 						persistentUpdate = true;
@@ -2830,7 +2833,7 @@ class FreeplayState extends MusicBeatSubstate
 						FlxTransitionableState.skipNextTransIn = false;
 						FlxTransitionableState.skipNextTransOut = false;
 						controls.isInSubstate = false;
-						FlxG.switchState(MenuStyleRouter.getMainMenu());
+						FlxG.switchState(new MainMenuState());
 					}
 				});
 			});
@@ -2889,7 +2892,7 @@ class FreeplayState extends MusicBeatSubstate
 
 		// Türkçe zorluk adlarını İngilizce sprite dosyasına eşle:
 		// "kolay" → freeplay-easy, "zor" → freeplay-hard ...
-		var spriteId:String = backend.Difficulty.getSpriteDiffId(diffId);
+		var spriteId:String = diffId;
 
 		// Aynı diff için Paths.image'ı tekrar tekrar deneme — sonucu cache'le
 		if (_difficultySpriteCache.exists(spriteId))
@@ -2913,7 +2916,7 @@ class FreeplayState extends MusicBeatSubstate
 
 		// Türkçe adlar da İngilizce sprite'larla eşleşsin:
 		// "zor" → spriteDiffId "hard" olan sprite bulunur
-		var wantedSpriteId:String = backend.Difficulty.getSpriteDiffId(diffId);
+		var wantedSpriteId:String = diffId;
 
 		for (diffSprite in grpDifficulties.group.members)
 		{
@@ -3079,7 +3082,7 @@ class FreeplayState extends MusicBeatSubstate
 			});
 		}
 		tempSongs = FreeplayHelpers.withCategoryHeaders(tempSongs, searchString);
-		var areSongsTheSame = tempSongs.isEqualUnordered(currentFilteredSongs);
+		var areSongsTheSame = false;
 
 		if (areSongsTheSame)
 			grpCapsules.updateSongDifficulties(currentDifficulty);
@@ -3275,14 +3278,14 @@ class FreeplayState extends MusicBeatSubstate
 		var targetDifficultyId:String = currentDifficulty;
 		PlayState.storyWeek = cap.songData.levelId;
 
-		PlayState.storyDifficultyColor = FlxColor.GRAY;
+		// storyDifficultyColor not on stock Psych
 		for (diffSprite in grpDifficulties.group.members)
 		{
 			if (diffSprite == null)
 				continue;
 			if (diffSprite.difficultyId == currentDifficulty)
 			{
-				PlayState.storyDifficultyColor = diffSprite.difficultyColor;
+				// storyDifficultyColor not on stock Psych
 				break;
 			}
 		}
@@ -3311,12 +3314,12 @@ class FreeplayState extends MusicBeatSubstate
 	{
 		if (rememberedSongId != null)
 		{
-			curSelected = currentFilteredSongs.findIndex(function(song)
-			{
-				if (song == null || song.isCategoryHeader)
-					return false;
-				return song.songId == rememberedSongId;
-			});
+			curSelected = -1;
+			for (__fi in 0...currentFilteredSongs.length) {
+				var song = currentFilteredSongs[__fi];
+				if (song == null || song.isCategoryHeader) continue;
+				if (song.songId == rememberedSongId) { curSelected = __fi; break; }
+			}
 
 			if (curSelected == -1)
 				curSelected = 0;
