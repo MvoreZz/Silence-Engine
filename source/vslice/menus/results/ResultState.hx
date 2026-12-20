@@ -1,5 +1,7 @@
 package vslice.menus.results;
 
+import flixel.FlxState;
+
 import states.MainMenuState;
 
 import vslice.funkin.utils.HapticUtil;
@@ -793,7 +795,7 @@ class ResultState extends MusicBeatSubState
           });
       }
 
-      var targetState = new MainMenuState();
+      var targetState:flixel.FlxState = new MainMenuState();
       var shouldTween = false;
       var shouldUseSubstate = false;
 
@@ -858,19 +860,7 @@ class ResultState extends MusicBeatSubState
           var hasNewRank:Bool = rank > params.prevScoreRank;
 
           targetState = new StickerSubState(null, (sticker) ->
-            new states.FreeplayState(
-              hasNewRank ? {
-                fromResults:
-                {
-                  oldRank: params.prevScoreRank,
-                  newRank: rank,
-                  songId: params.songId,
-                  difficultyId: params.difficultyId,
-                  playRankAnim: true
-                }
-              } : null,
-              sticker
-            )
+            new states.FreeplayState()
           );
         }
       }
