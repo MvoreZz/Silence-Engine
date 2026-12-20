@@ -1,5 +1,10 @@
 package vslice.menus.results;
 
+import states.MainMenuState;
+
+import vslice.funkin.utils.HapticUtil;
+import flixel.util.FlxColor;
+
 import vslice.funkin.Constants;
 import vslice.funkin.players.PlayerRegistry;
 import vslice.funkin.custom.FreeplayMeta;
@@ -103,13 +108,13 @@ class ResultState extends MusicBeatSubState
     songName.text = params.title;
     songName.letterSpacing = -15;
     songName.angle = -4.4;
-    var difColor = 0xFFFFFFFF;
+    var difColor:FlxColor = FlxColor.WHITE;
     var fractal = difColor.redFloat*0.33;
     difColor.greenFloat = Math.max(difColor.greenFloat,fractal);
 
     difficulty = new FlxBitmapText(FlxBitmapFont.fromMonospace(Paths.image("resultScreen/tardlingSpritesheet"), fontLetters, FlxPoint.get(49, 62)));
     difficulty.text = FreeplayHelpers.getDifficultyName();
-    difficulty.color = FlxColor.fromInt(difColor);
+    difficulty.color = difColor;
     difficulty.letterSpacing = -11;
     difficulty.angle = -4.4;
 
@@ -764,7 +769,7 @@ class ResultState extends MusicBeatSubState
     }
 
     var autoSkipTrigger:Bool = false;
-    var autoSkip:Int = ClientPrefs.data.resultsAutoSkip;
+    var autoSkip:Int = 0;
     if (autoSkip > 0 && !resultsAutoSkipFired)
     {
       resultsAutoSkipTimer += elapsed;
@@ -788,7 +793,7 @@ class ResultState extends MusicBeatSubState
           });
       }
 
-      var targetState = MenuStyleRouter.getMainMenu();
+      var targetState = new MainMenuState();
       var shouldTween = false;
       var shouldUseSubstate = false;
 
@@ -796,7 +801,7 @@ class ResultState extends MusicBeatSubState
       {
         FlxG.sound.pause();
 
-        if (MenuStyleRouter.isNewStyle())
+        if (false)
         {
           shouldTween = false;
           shouldUseSubstate = true;
@@ -811,7 +816,7 @@ class ResultState extends MusicBeatSubState
       }
       else
       {
-        if (MenuStyleRouter.isNewStyle())
+        if (false)
         {
           if (rank > params.prevScoreRank)
           {
