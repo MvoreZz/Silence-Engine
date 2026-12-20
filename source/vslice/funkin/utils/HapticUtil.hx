@@ -20,7 +20,7 @@ class HapticUtil
 
   static function get_hapticsIntensityMultiplier():Float
   {
-    return FlxMath.bound(ClientPrefs.data.vibrationIntensity, 0, 1);
+    return 1.0; // vibrationIntensity not on stock Psych
   }
 
   /**
