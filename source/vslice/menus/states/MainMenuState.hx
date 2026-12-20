@@ -1,6 +1,6 @@
 package vslice.menus.states;
 
-import states.OptionsState;
+import options.OptionsState;
 
 import states.CreditsState;
 
@@ -797,7 +797,7 @@ class MainMenuState extends MusicBeatState
                 MusicBeatState.switchState(new states.CreditsState());
             case 'options':
                 options.OptionsState.onPlayState = false;
-                MusicBeatState.switchState(new states.OptionsState());
+                MusicBeatState.switchState(new options.OptionsState());
                 if (PlayState.SONG != null)
                 {
                     PlayState.SONG.arrowSkin = null;
