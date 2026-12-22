@@ -35,7 +35,7 @@ jobs:
   build-android:
     name: Build Android
     needs: get-commit-hash
-    runs-on: macos-15
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v4
