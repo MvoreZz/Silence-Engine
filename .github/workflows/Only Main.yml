@@ -1,10 +1,20 @@
-name: Only Main 
+name: Only Main
 
 on:
+  push:
+  pull_request:
   workflow_dispatch:
 
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  actions: write
+
 env:
-  PROJECT_NAME: Silence Engine
+  PROJECT_NAME: SilenceEngine
   VERSION: 1.3.0
   HAXE_VERSION: 4.3.7
 
@@ -81,7 +91,7 @@ jobs:
           haxelib run lime config ANDROID_SETUP true
 
       - name: Compile
-        run: haxelib run lime build android -release -final -ONLY_ARM64 -D officialBuild
+        run: haxelib run lime build android -release -arm64 -DGITHUB_BUILD -DNO_FEATURE_MOBILE_ADVERTISEMENTS -DNO_FEATURE_MOBILE_IAP
 
       - name: Stage Android APK
         run: |
@@ -153,7 +163,7 @@ jobs:
         run: haxelib run lime clean ios || true
 
       - name: Compile
-        run: haxelib run lime build ios -release -final -nosign -D officialBuild
+        run: haxelib run lime build ios -release -nosign -DGITHUB_BUILD -DNO_FEATURE_MOBILE_ADVERTISEMENTS -DNO_FEATURE_MOBILE_IAP $IOS_EXTRA_FLAGS
 
       - name: Make IPA
         env:
@@ -183,38 +193,4 @@ jobs:
           name: iOSBuild
           path: export/release/ios/build/Release-iphoneos/*-release.ipa
           if-no-files-found: error
-
- #  Releaser:
-#    name: Releaser
-#    needs: [get-commit-hash, build-android, build-ios]
-#    runs-on: ubuntu-latest
-#    permissions: write-all
-#
-#    steps:
-#      - name: Download Android Build
-#        uses: actions/download-artifact@v4
-#        with:
-#          name: androidBuild
-#          path: /home/runner/artifacts/android
-#
-#      - name: Move Android APK
-#        run: mv /home/runner/artifacts/android/*.apk /home/runner/Silence-Engine-Android.apk
-#
-#      - name: Download iOS Build
-#        uses: actions/download-artifact@v4
-#        with:
-#          name: iOSBuild
-#          path: /home/runner/artifacts/ios
-#
-#      - name: Move iOS IPA
-#        run: mv /home/runner/artifacts/ios/*.ipa /home/runner/Silence-Engine-IOS.ipa
-#
-#      - name: Publish Release
-#        uses: softprops/action-gh-release@v2
-#        with:
-#          name: "DevBuild ${{ needs.get-commit-hash.outputs.commit_hash }}"
-#          tag_name: "devbuild-${{ needs.get-commit-hash.outputs.commit_hash }}"
-#          prerelease: true
-#          files: |
-#            /home/runner/Silence-Engine-Android.apk
-#            /home/runner/Silence-Engine-IOS.ipa
+          
