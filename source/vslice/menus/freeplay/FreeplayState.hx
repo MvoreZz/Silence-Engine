@@ -356,7 +356,7 @@ class FreeplayState extends MusicBeatSubstate
 		sparksADD = new FlxSprite(0, 0);
 		txtCompletion = new AtlasText(FlxG.width - (MobileScaleMode.gameNotchSize.x + 95), 87, '69', AtlasFont.FREEPLAY_CLEAR);
 
-		ostName = new FlxText(8 - MobileScaleMode.gameNotchSize.x, 8, FlxG.width - 8 - 8, Language.getPhrase('freeplay_ost', 'RESMİ ŞARKI'), 48);
+		ostName = new FlxText(8 - MobileScaleMode.gameNotchSize.x, 8, FlxG.width - 8 - 8, Language.getPhrase('freeplay_ost', 'OFFICIAL OST'), 48);
 		charSelectHint = new FlxText(-40, 18, FlxG.width - 8 - 8, 'Press [ LOL ] to change characters', 32);
 
 		backingImage = new FlxSprite((backingCard?.pinkBack.width ?? 0) * 0.74,
@@ -541,7 +541,7 @@ class FreeplayState extends MusicBeatSubstate
 			FlxTween.tween(blackOverlayBullshitLOLXD, {x: backingImage.x}, 0.7, {ease: FlxEase.quintOut});
 		}
 
-		var topLeftCornerText:FlxText = new FlxText(Math.max(MobileScaleMode.gameNotchSize.x, 8), 8, 0, Language.getPhrase('freeplay_title', 'SERBEST OYUN'), 48);
+		var topLeftCornerText:FlxText = new FlxText(Math.max(MobileScaleMode.gameNotchSize.x, 8), 8, 0, Language.getPhrase('freeplay_title', 'FREEPLAY'), 48);
 		topLeftCornerText.font = 'VCR OSD Mono';
 		topLeftCornerText.visible = false;
 
@@ -842,7 +842,8 @@ class FreeplayState extends MusicBeatSubstate
 
 			daSongCapsule.onConfirm();
 		});
-		add(scroll);
+		// Full-screen scroll disabled — use touchPad / arrow buttons like stock mikolka
+		// add(scroll);
 		add(button);
 		#end
 		#end
@@ -892,9 +893,7 @@ class FreeplayState extends MusicBeatSubstate
 		searchIcon.cameras = [funnyCam];
 		add(searchIcon);
 
-		var hintText:String = controls.mobileC
-			? Language.getPhrase('freeplay_search_tap', 'X butonu veya dokunarak arayın')
-			: Language.getPhrase('freeplay_search_key', 'Aramak için C tuşuna basın');
+		var hintText:String = '';
 		searchBarHint = new FlxText(barX + 44, barY + 16, SEARCH_BAR_WIDTH - 60, hintText, 20);
 		searchBarHint.setFormat("VCR OSD Mono", 16, FlxColor.fromRGB(150, 150, 170), LEFT);
 		searchBarHint.scrollFactor.set();
