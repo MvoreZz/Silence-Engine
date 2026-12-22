@@ -658,7 +658,7 @@ class CharSelectSubState extends MusicBeatSubState
 		bopInfo = FramesJSFLParser.parse("images/charSelect/iconBopInfo/iconBopInfo.txt");
 
 		var bg:FlxSprite = new FlxSprite(cutoutSize + -153, -140);
-		bg.loadGraphic(Paths.image('charSelect/charSelectBG'));
+		bg.loadGraphic(Paths.image('charSelect/charSelectBGV'));
 		bg.scrollFactor.set(0.1, 0.1);
 		add(bg);
 
@@ -668,13 +668,13 @@ class CharSelectSubState extends MusicBeatSubState
 		crowd.scrollFactor.set(0.3, 0.3);
 		add(crowd);
 
-		var stageSpr:FlxAtlasSprite = new FlxAtlasSprite(cutoutSize + -2, 1, "charSelect/charSelectStage");
+		var stageSpr:FlxAtlasSprite = new FlxAtlasSprite(cutoutSize + -2, 1, "charSelect/charSelectStageV");
 		stageSpr.anim.play("");
 		stageSpr.anim.onComplete.add(function() { stageSpr.anim.play(""); });
 		add(stageSpr);
 
 		var curtains:FlxSprite = new FlxSprite(cutoutSize + (-47 - 165), -49 - 50);
-		curtains.loadGraphic(Paths.image('charSelect/curtains'));
+		curtains.loadGraphic(Paths.image('charSelect/curtainsV'));
 		curtains.scrollFactor.set(1.4, 1.4);
 		add(curtains);
 
@@ -690,11 +690,11 @@ class CharSelectSubState extends MusicBeatSubState
 		FlxTween.tween(barthing, {y: barthing.y - 80}, 1.3, {ease: FlxEase.expoOut});
 
 		var charLight:FlxSprite = new FlxSprite(cutoutSize + 800, 250);
-		charLight.loadGraphic(Paths.image('charSelect/charLight'));
+		charLight.loadGraphic(Paths.image('charSelect/charLightV'));
 		add(charLight);
 
 		var charLightGF:FlxSprite = new FlxSprite(cutoutSize + 180, 240);
-		charLightGF.loadGraphic(Paths.image('charSelect/charLight'));
+		charLightGF.loadGraphic(Paths.image('charSelect/charLightV'));
 		add(charLightGF);
 
 		function setupPlayerChill(character:String)
@@ -759,7 +759,7 @@ class CharSelectSubState extends MusicBeatSubState
 		add(speakers);
 
 		var fgBlur:FlxSprite = new FlxSprite(cutoutSize + -125, 170);
-		fgBlur.loadGraphic(Paths.image('charSelect/foregroundBlur'));
+		fgBlur.loadGraphic(Paths.image('charSelect/foregroundBlurV'));
 		fgBlur.blend = openfl.display.BlendMode.MULTIPLY;
 		add(fgBlur);
 
