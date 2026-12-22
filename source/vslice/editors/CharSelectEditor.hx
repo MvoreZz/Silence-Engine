@@ -63,11 +63,11 @@ class CharSelectEditor extends MusicBeatState
 		var cutoutSize = MobileScaleMode.gameCutoutSize.x / 2;
 
 		var bg:FlxSprite = new FlxSprite(cutoutSize + -153, -140);
-		bg.loadGraphic(Paths.image('charSelect/charSelectBG'));
+		bg.loadGraphic(Paths.image('charSelect/charSelectBGV'));
 		bg.scrollFactor.set(0.1, 0.1);
 		add(bg);
 
-		var stageSpr:FlxAtlasSprite = new FlxAtlasSprite(cutoutSize + -2, 1, "charSelect/charSelectStage");
+		var stageSpr:FlxAtlasSprite = new FlxAtlasSprite(cutoutSize + -2, 1, "charSelect/charSelectStageV");
 		stageSpr.anim.play("");
 		stageSpr.anim.onComplete.add(function()
 		{
@@ -90,7 +90,7 @@ class CharSelectEditor extends MusicBeatState
 		add(playerChill);
 
 		var curtains:FlxSprite = new FlxSprite(cutoutSize + (-47 - 165), -49 - 50);
-		curtains.loadGraphic(Paths.image('charSelect/curtains'));
+		curtains.loadGraphic(Paths.image('charSelect/curtainsV'));
 		curtains.scrollFactor.set(1.4, 1.4);
 		add(curtains);
 
