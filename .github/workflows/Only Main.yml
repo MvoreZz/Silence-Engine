@@ -91,7 +91,7 @@ jobs:
           haxelib run lime config ANDROID_SETUP true
 
       - name: Compile
-        run: haxelib run lime build android -release -arm64 -DGITHUB_BUILD -DNO_FEATURE_MOBILE_ADVERTISEMENTS -DNO_FEATURE_MOBILE_IAP
+        run: haxelib run lime build android -release -final -ONLY_ARM64 -D officialBuild
 
       - name: Stage Android APK
         run: |
@@ -163,7 +163,7 @@ jobs:
         run: haxelib run lime clean ios || true
 
       - name: Compile
-        run: haxelib run lime build ios -release -nosign -DGITHUB_BUILD -DNO_FEATURE_MOBILE_ADVERTISEMENTS -DNO_FEATURE_MOBILE_IAP $IOS_EXTRA_FLAGS
+        run: haxelib run lime build ios -release -final -nosign -D officialBuild
 
       - name: Make IPA
         env:
