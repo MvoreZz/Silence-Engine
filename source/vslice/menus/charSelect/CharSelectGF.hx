@@ -7,7 +7,6 @@ import vslice.funkin.FramesJSFLParser;
 import vslice.funkin.FramesJSFLParser.FramesJSFLInfo;
 import vslice.funkin.FramesJSFLParser.FramesJSFLFrame;
 import flixel.math.FlxMath;
-import funkin.vis.dsp.SpectralAnalyzer;
 
 class CharSelectGF extends FlxAtlasSprite 
 {
@@ -21,7 +20,7 @@ class CharSelectGF extends FlxAtlasSprite
   var intendedYPos:Float = 0;
   var intendedAlpha:Float = 0;
 
-  var analyzer:SpectralAnalyzer;
+  var analyzer:Dynamic = null; // SpectralAnalyzer stub
 
   var currentGFPath:Null<String>;
   var enableVisualizer:Bool = false;
