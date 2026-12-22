@@ -46,7 +46,6 @@ import shaders.BlueFade;
 import vslice.funkin.players.PlayableCharacter;
 import vslice.menus.freeplay.obj.PixelatedIcon;
 import vslice.funkin.utils.MathUtil;
-import funkin.vis.dsp.SpectralAnalyzer;
 import openfl.display.BlendMode;
 import openfl.filters.ShaderFilter;
 import vslice.funkin.FramesJSFLParser;
@@ -662,7 +661,7 @@ class CharSelectSubState extends MusicBeatSubState
 		bg.scrollFactor.set(0.1, 0.1);
 		add(bg);
 
-		var crowd:FlxAtlasSprite = new FlxAtlasSprite(cutoutSize, 0, "charSelect/crowd");
+		var crowd:FlxAtlasSprite = new FlxAtlasSprite(cutoutSize, 0, "charSelect/crowdV");
 		crowd.anim.play();
 		crowd.anim.onComplete.add(function() { crowd.anim.play(); });
 		crowd.scrollFactor.set(0.3, 0.3);
@@ -751,7 +750,7 @@ class CharSelectSubState extends MusicBeatSubState
 
 		trace('[CS] startChar=' + startChar + ' startIndex=' + startIndex + ' cursor=(' + cursorX + ',' + cursorY + ')');
 
-		var speakers:FlxAtlasSprite = new FlxAtlasSprite(cutoutSize - 10, 0, "charSelect/charSelectSpeakers");
+		var speakers:FlxAtlasSprite = new FlxAtlasSprite(cutoutSize - 10, 0, "charSelect/CharSelectSpeakersV");
 		speakers.anim.play("");
 		speakers.anim.onComplete.add(function() { speakers.anim.play(""); });
 		speakers.scrollFactor.set(1.8, 1.8);
@@ -986,10 +985,11 @@ class CharSelectSubState extends MusicBeatSubState
 				allowInput = true;
 
 				@:privateAccess
-				gfChill.analyzer = new SpectralAnalyzer(ModsHelper.getSoundChannel(FlxG.sound.music), 7, 0.1);
+				// SpectralAnalyzer not available on stock Psych
+				// gfChill.analyzer = null;
 				#if (desktop || mobile)
 				@:privateAccess
-				gfChill.analyzer.fftN = 512;
+				// gfChill.analyzer.fftN = 512;
 				#end
 			}
 		});
