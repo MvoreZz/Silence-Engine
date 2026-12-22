@@ -983,14 +983,7 @@ class CharSelectSubState extends MusicBeatSubState
 			onLoad: function()
 			{
 				allowInput = true;
-
-				@:privateAccess
 				// SpectralAnalyzer not available on stock Psych
-				// gfChill.analyzer = null;
-				#if (desktop || mobile)
-				@:privateAccess
-				// gfChill.analyzer.fftN = 512;
-				#end
 			}
 		});
 	}
