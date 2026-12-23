@@ -158,7 +158,7 @@ class ResultState extends MusicBeatSubState
 
     cameraScroll.angle = -3.8;
 
-    cameraBG.bgColor = FlxColor.MAGENTA;
+    cameraBG.bgColor = 0xFFFECC5C; // P-Slice yellow results background
     cameraScroll.bgColor = FlxColor.TRANSPARENT;
     cameraEverything.bgColor = FlxColor.TRANSPARENT;
 
@@ -171,6 +171,11 @@ class ResultState extends MusicBeatSubState
 
     FlxG.camera.zoom = 1.0;
 
+    // Solid + gradient yellow so background never falls back to magenta/black
+    var bgSolid:FlxSprite = new FlxSprite(0, 0).makeGraphic(FlxG.width, FlxG.height, 0xFFFECC5C);
+    bgSolid.scrollFactor.set();
+    bgSolid.cameras = [cameraBG];
+    add(bgSolid);
     var bg:FlxSprite = FlxGradient.createGradientFlxSprite(FlxG.width, FlxG.height, [0xFFFECC5C, 0xFFFDC05C], 90);
     bg.scrollFactor.set();
     bg.cameras = [cameraBG];
