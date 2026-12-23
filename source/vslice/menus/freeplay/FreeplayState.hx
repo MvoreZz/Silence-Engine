@@ -223,6 +223,7 @@ class FreeplayState extends MusicBeatSubstate
 	{
 		addTouchPad('LEFT_FULL', 'A_B_C_O_X_Y_Z');
 		addTouchPadCamera();
+		if (touchPad != null) touchPad.alpha = 1;
 
 		if (skipAnim == true)
 			return;
@@ -859,6 +860,29 @@ class FreeplayState extends MusicBeatSubstate
 
 	function createSearchBar():Void
 	{
+		// Search bar disabled (user request) — keep null-safe stubs
+		searchOpen = false;
+		searchInputActive = false;
+		searchBarOutline = new FlxSprite().makeGraphic(1, 1, 0x00000000);
+		searchBarOutline.visible = false;
+		searchBarBG = new FlxSprite().makeGraphic(1, 1, 0x00000000);
+		searchBarBG.visible = false;
+		searchIcon = new FlxSprite().makeGraphic(1, 1, 0x00000000);
+		searchIcon.visible = false;
+		searchBarHint = new FlxText(0, 0, 0, "");
+		searchBarHint.visible = false;
+		searchBarText = new FlxText(0, 0, 0, "");
+		searchBarText.visible = false;
+		searchBarCursor = new FlxText(0, 0, 0, "");
+		searchBarCursor.visible = false;
+		dropdownBG = new FlxSprite().makeGraphic(1, 1, 0x00000000);
+		dropdownBG.visible = false;
+		dropdownHighlight = new FlxSprite().makeGraphic(1, 1, 0x00000000);
+		dropdownHighlight.visible = false;
+		dropdownTextGroup = new FlxTypedGroup<FlxText>();
+		dropdownIconGroup = new FlxTypedGroup<HealthIcon>();
+		return;
+
 		var barX:Int = Std.int((FlxG.width - SEARCH_BAR_WIDTH) / 2);
 		var barY:Int = SEARCH_BAR_MARGIN;
 
